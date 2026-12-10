@@ -38,9 +38,9 @@ details.subject-detail summary{cursor:pointer;font-weight:650}
 @media(max-width:380px){header{padding:16px 14px 28px}h1{font-size:20px}.toolbar{gap:5px}.toolbar button{font-size:11px;padding:10px 4px}.panel{padding:14px}.metric{padding:10px}.metric b{font-size:19px}}
 @media(min-width:520px){.toolbar button{padding:12px;font-size:14px}}
 
-.menu-toggle{position:absolute;right:14px;top:14px;width:42px;height:44px;margin:0;padding:0;background:transparent;color:#fff;font-size:31px;line-height:1;border-radius:10px;z-index:32}
-header{position:relative}
-.app-menu{position:absolute;right:14px;top:60px;width:210px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 12px 30px #001b1240;z-index:31}
+.menu-toggle{position:absolute;right:38px;top:108px;width:48px;height:48px;margin:0;padding:0;background:transparent;color:#fff;font-size:34px;line-height:1;border-radius:12px;z-index:100;display:flex;align-items:center;justify-content:center;touch-action:manipulation;pointer-events:auto;box-shadow:none}
+header{position:relative;padding:76px 18px 30px;overflow:visible}
+.app-menu{position:absolute;right:30px;top:158px;width:min(230px,calc(100vw - 52px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 12px 30px #001b1240;z-index:101;pointer-events:auto;max-height:70vh;overflow:auto}
 .app-menu[hidden]{display:none}
 .app-menu>button{display:block;width:100%;text-align:left;margin:0;padding:11px 10px;background:transparent;color:var(--ink);font-size:14px;font-weight:600;border-radius:9px}
 .app-menu>button:active,.lang-choice:active{background:var(--soft)}
@@ -373,8 +373,11 @@ function setLanguage(lang){
  renderHistory();
 }
 const menu=$("appMenu"),menuToggle=$("menuToggle");
-menuToggle.onclick=()=>{const open=menu.hidden;menu.hidden=!open;menuToggle.setAttribute("aria-expanded",String(open))};
-document.addEventListener("click",e=>{if(!menu.contains(e.target)&&e.target!==menuToggle){menu.hidden=true;menuToggle.setAttribute("aria-expanded","false")}});
+function toggleAppMenu(e){if(e){e.preventDefault();e.stopPropagation()}const open=menu.hidden;menu.hidden=!open;menuToggle.setAttribute("aria-expanded",String(open));}
+menuToggle.addEventListener("click",toggleAppMenu,{passive:false});
+menuToggle.addEventListener("touchend",e=>{e.preventDefault();toggleAppMenu(e)},{passive:false});
+menu.addEventListener("click",e=>e.stopPropagation());
+document.addEventListener("click",e=>{if(!menu.contains(e.target)&&!menuToggle.contains(e.target)){menu.hidden=true;menuToggle.setAttribute("aria-expanded","false")}});
 $("menuTheme").onclick=()=>{setTheme(document.body.dataset.theme==="dark"?"light":"dark");translatePage()};
 $("menuHistory").onclick=()=>{menu.hidden=true;$("historyPanel").scrollIntoView({behavior:"smooth",block:"start"})};
 $("menuAbout").onclick=()=>{menu.hidden=true;$("aboutModal").classList.add("open")};
