@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#123b35"><title>TZ English Circle GPA Calculator</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#152b27;--muted:#647873;--brand:#146b58;--line:#dce8e3;--soft:#e8f3ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#123b35,#19745f);color:white;padding:24px 18px 30px;border-radius:0 0 24px 24px}
+header small{opacity:.8}h1{font-size:23px;margin:6px 0}header p{margin:4px 0 0;font-size:13px;opacity:.85}
+main{max-width:620px;margin:-15px auto 40px;padding:0 14px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:13px;box-shadow:0 5px 20px #153b3010}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}select,input{width:100%;border:1px solid var(--line);background:#fbfdfc;border-radius:11px;padding:13px;font-size:16px;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px #146b5818}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{margin-top:10px}.hint{font-size:11px;color:var(--muted);font-weight:400}
+button{border:0;border-radius:12px;padding:13px 16px;background:var(--brand);color:white;font-size:15px;font-weight:700;width:100%;margin-top:14px}
+button.secondary{background:var(--soft);color:var(--brand)}.result{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}
+.metric{background:var(--soft);padding:12px;border-radius:12px}.metric small{display:block;color:var(--muted);font-size:11px}.metric b{font-size:22px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none}.subject-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.subject-row:last-child{border:0}.pill{font-size:11px;background:var(--soft);padding:4px 8px;border-radius:20px;color:var(--brand)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px}
+</style></head>
+<body>
+<header><small>PERSONAL • OFFLINE RESULT TOOL</small><h1>TZ English Circle GPA Calculator</h1><p>বিষয় নির্বাচন করো, নম্বর দাও—বাকি হিসাব অটোমেটিক।</p></header>
+<main>
+<section class="panel">
+<label for="subject">বিষয় নির্বাচন করো</label><select id="subject"></select>
+<div id="inputs" class="grid"></div>
+<button id="calc">হিসাব দেখাও</button>
+<div id="output" class="hidden">
+<div class="result">
+<div class="metric"><small>প্রাপ্ত মোট নম্বর</small><b id="total">—</b></div>
+<div class="metric"><small>লেটার গ্রেড</small><b id="grade">—</b></div>
+<div class="metric"><small>গ্রেড পয়েন্ট</small><b id="gp">—</b></div>
+<div class="metric"><small>হিসাবের ধরন</small><b style="font-size:14px" id="method">—</b></div>
+</div></div>
+<p class="note" id="explain"></p>
+</section>
+<section class="panel">
+<b>সব বিষয়ের হিসাব</b><p class="note">প্রতিটি বিষয়ের নম্বর আলাদাভাবে হিসাব করলে এখানে সংরক্ষিত তালিকায় যোগ হবে।</p>
+<div id="saved"><p class="note">এখনো কোনো বিষয় হিসাব করা হয়নি।</p></div>
+<button class="secondary" id="overall">সামগ্রিক GPA হিসাব</button>
+<div id="overallout" class="hidden result">
+<div class="metric"><small>সামগ্রিক GPA</small><b id="ogp">—</b></div>
+<div class="metric"><small>সামগ্রিক গ্রেড</small><b id="ograde">—</b></div>
+</div>
+<button class="secondary" id="clear">সব সংরক্ষিত নম্বর মুছুন</button>
+</section>
+<p class="note">গণনার নিয়ম দেওয়া Excel: “Final Print — 9_B Humanities — Half Yearly 2025” ফাইলের দৃশ্যমান সূত্র অনুসারে তৈরি। কোনো বিষয়ের ফাঁকা নম্বরকে শূন্য ধরা হবে না; প্রয়োজনীয় ইনপুট পূরণ করতে হবে।</p>
+<footer>TZ English Circle GPA Calculator • Personal use</footer>
+</main>
+<script>
+const subjects=[
+{id:"b1",name:"বাংলা ১ম পত্র",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"bangla1"},
+{id:"b2",name:"বাংলা ২য় পত্র",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"bangla2"},
+{id:"e1",name:"ইংরেজি ১ম পত্র",fields:[["cq","CQ",100],["eva","1st EVA",30]],kind:"english"},
+{id:"e2",name:"ইংরেজি ২য় পত্র",fields:[["cq","CQ",100],["eva","1st EVA",30]],kind:"english"},
+{id:"math",name:"গণিত",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"standard",pass:[22.5,9.5]},
+{id:"science",name:"বিজ্ঞান",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"standard",pass:[23,10]},
+{id:"religion",name:"ধর্ম",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"standard",pass:[23,10]},
+{id:"ict",name:"ICT",fields:[["pr","Practical",25],["mcq","MCQ",25],["eva","1st EVA",25]],kind:"ict"},
+{id:"econ",name:"অর্থনীতি",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"standard",pass:[23,10]},
+{id:"history",name:"ইতিহাস",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"standard",pass:[22.5,9.5]},
+{id:"geo",name:"ভূগোল",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"standard",pass:[22.5,9.5]},
+{id:"art",name:"চারু ও কারুকলা",fields:[["pr","Practical",25],["combined","CQ+MCQ (একত্রে)",75],["eva","1st EVA",15]],kind:"art",optional:true},
+{id:"agri",name:"কৃষিশিক্ষা",fields:[["pr","Practical",25],["cq","CQ",50],["mcq","MCQ",25],["eva","1st EVA",30]],kind:"agri",optional:true}
+];
+const $=id=>document.getElementById(id), sel=$("subject");
+subjects.forEach(s=>{let o=document.createElement("option");o.value=s.id;o.textContent=s.name;sel.append(o)});
+let saved=JSON.parse(localStorage.getItem("myResultMarks")||"{}");
+function render(){let s=subjects.find(x=>x.id===sel.value);$("inputs").innerHTML="";
+s.fields.forEach(([key,label,max])=>{let d=document.createElement("div");d.className="field";let l=document.createElement("label");l.innerHTML=label+' <span class="hint">/ '+max+'</span>';let i=document.createElement("input");i.type="number";i.min=0;i.max=max;i.step="any";i.inputMode="decimal";i.id="f_"+key;i.placeholder="নম্বর লিখুন";i.value=saved[s.id]?.[key]??"";d.append(l,i);$("inputs").append(d)});
+$("output").classList.add("hidden");$("explain").textContent=s.optional?"ঐচ্ছিক বিষয়। Excel-এ চারু/কৃষির মধ্যে বেশি GP সামগ্রিক GPA-তে বিবেচিত হয়।":"প্রয়োজনীয় সব নম্বর লিখে হিসাব দেখাও।"}
+function gpGrade(g){return g==="A+"?5:g==="A"?4:g==="A-"?3.5:g==="B"?3:g==="C"?2:g==="D"?1:0}
+function grade(total,max){let pct=total/max*100;return pct>=80?"A+":pct>=70?"A":pct>=60?"A-":pct>=50?"B":pct>=40?"C":pct>=33?"D":"F"}
+function calc(s,v){
+let total=0,g="F",explain="";
+if(s.kind==="art") return {total:null,grade:"সূত্র নেই",gp:null,explain:"আপনার Excel ফাইলে Art-এর ইনপুট শিরোনাম আছে, কিন্তু নম্বর/গ্রেড/GPA গণনার সূত্র পূরণ করা নেই। তাই অনুমান করে ফল দেখানো হচ্ছে না।"};
+if(s.kind==="bangla1"||s.kind==="bangla2"){
+let scaled1=Math.round((v.cq+v.mcq)*.7), final=scaled1+v.eva;
+let fail=v.cq<(s.kind==="bangla1"?22.5:22.5)||v.mcq<(s.kind==="bangla1"?10:9.5);
+total=final;g=fail?"F":(final>=159.5?"A+":final>=139.5?"A":final>=119.5?"A-":final>=99.5?"B":final>=79.5?"C":final>=65.5?"D":"F");
+explain="CQ+MCQ-এর ৭০% (পূর্ণসংখ্যায় ROUND) + 1st EVA; দুই পত্রের গ্রেড আলাদা।";
+}else if(s.kind==="english"){
+total=Math.round(v.cq*.7)+v.eva;g=grade(total,100);explain="CQ-এর ৭০% (ROUND) + 1st EVA; ইংরেজি পত্রের গ্রেড Excel-এর ১০০ নম্বর স্কেল অনুসারে।";
+}else if(s.kind==="ict"){
+total=Math.round((v.pr+v.mcq)*.5)+v.eva;
+g=(v.pr<7.5||v.mcq<7.5)?"F":(total>=39.5?"A+":total>=34.5?"A":total>=29.5?"A-":total>=25.5?"B":total>=19.5?"C":total>=16.5?"D":"F");
+explain="(Practical+MCQ)-এর ৫০% + 1st EVA; Practical ও MCQ-তে আলাদা পাস শর্ত।";
+}else if(s.kind==="art"){
+total=Math.round((v.pr+v.combined)*.7)+v.eva;g=grade(total,85);
+explain="(Practical + CQ/MCQ একত্রে)-এর ৭০% + 1st EVA। Excel-এ Art-এর পৃথক CQ/MCQ ব্রেকডাউন নেই।";
+}else if(s.kind==="agri"){
+total=Math.round((v.pr+v.cq+v.mcq)*.7)+v.eva;
+let fail=v.pr<13.5||v.cq<16.5||v.mcq<7.5;
+g=fail?"F":(total>=79.5?"A+":total>=69.5?"A":total>=59.5?"A-":total>=49.5?"B":total>=39.5?"C":total>=32.5?"D":"F");
+explain="(Practical+CQ+MCQ)-এর ৭০% + 1st EVA; তিন অংশে পৃথক পাস শর্ত।";
+}else{
+total=Math.round((v.cq+v.mcq)*.7)+v.eva;
+let [pc,pm]=s.pass;let fail=v.cq<pc||v.mcq<pm;
+g=fail?"F":(total>=79.5?"A+":total>=69.5?"A":total>=59.5?"A-":total>=49.5?"B":total>=39.5?"C":total>=32.5?"D":"F");
+explain="(CQ+MCQ)-এর ৭০% + 1st EVA; Excel-এর বিষয়ভিত্তিক পাস নম্বর প্রয়োগ করা হয়েছে।";
+}
+return {total,grade:g,gp:gpGrade(g),explain};
+}
+$("calc").onclick=()=>{
+let s=subjects.find(x=>x.id===sel.value),v={};let valid=true;
+s.fields.forEach(([k,l,max])=>{let el=$("f_"+k),n=el.value===""?NaN:Number(el.value);if(!Number.isFinite(n)||n<0||n>max){el.setCustomValidity("০ থেকে "+max+"-এর মধ্যে নম্বর দাও");el.reportValidity();valid=false}else{el.setCustomValidity("");v[k]=n}});
+if(!valid)return;
+let r=calc(s,v);saved[s.id]={...v,...r};localStorage.setItem("myResultMarks",JSON.stringify(saved));
+$("total").textContent=r.total===null?"—":r.total;$("grade").textContent=r.grade;$("gp").textContent=r.gp===null?"—":r.gp.toFixed(2);$("method").textContent="Excel সূত্র";$("explain").textContent=r.explain;$("output").classList.remove("hidden");renderSaved();
+};
+function renderSaved(){let box=$("saved");box.innerHTML="";let entries=subjects.filter(s=>saved[s.id]);if(!entries.length){box.innerHTML='<p class="note">এখনো কোনো বিষয় হিসাব করা হয়নি।</p>';return}
+entries.forEach(s=>{let r=saved[s.id],d=document.createElement("div");d.className="subject-row";d.innerHTML="<span>"+s.name+"</span><span><b>"+(r.total===null?"—":r.total)+"</b> · "+r.grade+" · "+(r.gp===null?"—":r.gp.toFixed(2))+"</span>";box.append(d)})}
+$("overall").onclick=()=>{
+let required=["b1","b2","e1","e2","math","science","religion","ict","econ","history","geo"];
+let missing=required.filter(id=>!saved[id]);
+if(missing.length){alert("আগে এই বিষয়গুলোর নম্বর হিসাব করো: "+missing.map(id=>subjects.find(s=>s.id===id).name).join(", "));return}
+const gradeBangla=()=>{
+ let a=saved.b1,b=saved.b2, sum=Math.round((a.cq+a.mcq)*.7)+a.eva+Math.round((b.cq+b.mcq)*.7)+b.eva;
+ let fail=a.cq<22.5||a.mcq<10||b.cq<22.5||b.mcq<9.5;
+ return fail?0:(sum>=159.5?5:sum>=139.5?4:sum>=119.5?3.5:sum>=99.5?3:sum>=79.5?2:sum>=65.5?1:0);
+};
+const gradeEnglish=()=>{
+ let sum=Math.round(saved.e1.cq*.7)+saved.e1.eva+Math.round(saved.e2.cq*.7)+saved.e2.eva;
+ return sum>=159.5?5:sum>=139.5?4:sum>=119.5?3.5:sum>=99.5?3:sum>=79.5?2:sum>=65.5?1:0;
+};
+let ids=["math","science","religion","ict","econ","history","geo"];
+let gps=[gradeBangla(),gradeEnglish(),...ids.map(id=>saved[id].gp)];
+let agriculture=saved.agri&&saved.agri.gp!==null?saved.agri.gp:0;
+let sum=gps.reduce((a,b)=>a+b,0)+(agriculture>2?agriculture-2:0), avg=sum/9;
+$("ogp").textContent=avg.toFixed(2);$("ograde").textContent=avg>=5?"A+":avg>=4?"A":avg>=3.5?"A-":avg>=3?"B":avg>=2?"C":avg>=1?"D":"F";$("overallout").classList.remove("hidden");
+};
+$("clear").onclick=()=>{if(confirm("সব সংরক্ষিত নম্বর মুছে ফেলবে?")){saved={};localStorage.removeItem("myResultMarks");renderSaved();$("overallout").classList.add("hidden");render()}};
+sel.onchange=render;render();renderSaved();
+
+</script></body></html>
