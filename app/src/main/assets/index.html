@@ -38,9 +38,14 @@ details.subject-detail summary{cursor:pointer;font-weight:650}
 @media(max-width:380px){header{padding:16px 14px 28px}h1{font-size:20px}.toolbar{gap:5px}.toolbar button{font-size:11px;padding:10px 4px}.panel{padding:14px}.metric{padding:10px}.metric b{font-size:19px}}
 @media(min-width:520px){.toolbar button{padding:12px;font-size:14px}}
 
-.menu-toggle{position:absolute;right:38px;top:108px;width:48px;height:48px;margin:0;padding:0;background:transparent;color:#fff;font-size:34px;line-height:1;border-radius:12px;z-index:100;display:flex;align-items:center;justify-content:center;touch-action:manipulation;pointer-events:auto;box-shadow:none}
-header{position:relative;padding:76px 18px 30px;overflow:visible}
-.app-menu{position:absolute;right:30px;top:158px;width:min(230px,calc(100vw - 52px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 12px 30px #001b1240;z-index:101;pointer-events:auto;max-height:70vh;overflow:auto}
+.menu-toggle{position:absolute;right:14px;top:14px;width:44px;height:44px;margin:0;padding:0;background:#ffffff20;color:#fff;font-size:30px;line-height:1;border:1px solid #ffffff45;border-radius:14px;z-index:110;display:flex;align-items:center;justify-content:center;touch-action:manipulation;pointer-events:auto;box-shadow:0 4px 14px #001b1220;cursor:pointer}
+.menu-toggle:active{background:#ffffff35;transform:scale(.96)}
+header{position:relative;padding:24px 18px 30px;overflow:visible;text-align:center}
+header>img{width:82px!important;height:82px!important;margin:4px auto 12px!important}
+header h1{max-width:420px;margin:8px auto;font-size:clamp(20px,5vw,25px);line-height:1.25;padding:0 28px}
+header p{max-width:420px;margin:6px auto 0;line-height:1.55}
+.app-menu{position:absolute;right:14px;top:66px;width:min(250px,calc(100vw - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:9px;box-shadow:0 16px 42px #001b1250;z-index:111;pointer-events:auto;max-height:70vh;overflow:auto;transform-origin:top right;animation:menuIn .16s ease-out}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 .app-menu[hidden]{display:none}
 .app-menu>button{display:block;width:100%;text-align:left;margin:0;padding:11px 10px;background:transparent;color:var(--ink);font-size:14px;font-weight:600;border-radius:9px}
 .app-menu>button:active,.lang-choice:active{background:var(--soft)}
@@ -292,9 +297,9 @@ function setTheme(theme){
  const btn=$("themeToggle");if(btn)btn.textContent=theme==="dark"?"☀️ Light Mode":"🌙 Dark Mode";
 }
 try{setTheme(localStorage.getItem("tzGpaTheme")==="dark"?"dark":"light")}catch(e){setTheme("light")}
-$("themeToggle").onclick=()=>setTheme(document.body.dataset.theme==="dark"?"light":"dark");
-$("historyJump").onclick=()=>$("historyPanel").scrollIntoView({behavior:"smooth",block:"start"});
-$("aboutOpen").onclick=()=>$("aboutModal").classList.add("open");
+const legacyThemeToggle=$("themeToggle");if(legacyThemeToggle)legacyThemeToggle.onclick=()=>setTheme(document.body.dataset.theme==="dark"?"light":"dark");
+const legacyHistoryJump=$("historyJump");if(legacyHistoryJump)legacyHistoryJump.onclick=()=>$("historyPanel").scrollIntoView({behavior:"smooth",block:"start"});
+const legacyAboutOpen=$("aboutOpen");if(legacyAboutOpen)legacyAboutOpen.onclick=()=>$("aboutModal").classList.add("open");
 $("aboutClose").onclick=()=>$("aboutModal").classList.remove("open");
 $("aboutModal").onclick=e=>{if(e.target===$("aboutModal"))$("aboutModal").classList.remove("open")};
 $("clearHistory").onclick=()=>{if(confirm("সব হিসাবের ইতিহাস মুছে ফেলবে?")){resultHistory=[];localStorage.removeItem(HISTORY_KEY);renderHistory()}};
