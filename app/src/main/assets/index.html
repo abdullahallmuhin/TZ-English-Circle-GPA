@@ -66,7 +66,7 @@ const subjects=[
 ];
 const $=id=>document.getElementById(id),sel=$("subject");
 subjects.forEach(s=>{let o=document.createElement("option");o.value=s.id;o.textContent=s.name;sel.append(o)});
-let saved={};try{saved=JSON.parse(localStorage.getItem("myResultMarks")||"{}")||{}}catch(e){saved={}}
+let saved={};try{saved=JSON.parse(localStorage.getItem("myResultMarks_excel2025_v2")||"{}")||{}}catch(e){saved={}}
 const gradePoint=g=>({"A+":5,"A":4,"A-":3.5,"B":3,"C":2,"D":1,"F":0}[g]??0);
 function grade(total){return total>=79.5?"A+":total>=69.5?"A":total>=59.5?"A-":total>=49.5?"B":total>=39.5?"C":total>=32.5?"D":"F"}
 function render(){let s=subjects.find(x=>x.id===sel.value);$("inputs").innerHTML="";
@@ -115,7 +115,7 @@ function renderSaved(){let box=$("saved");box.innerHTML="";let entries=subjects.
 }
 $("calc").onclick=()=>{let s=subjects.find(x=>x.id===sel.value),v={},valid=true;
  s.fields.forEach(([k,l,max])=>{let el=$("f_"+k),raw=el.value,n=raw===""?(k==="eva"?0:NaN):Number(raw);if(!Number.isFinite(n)||n<0||n>max){el.setCustomValidity("০ থেকে "+max+"-এর মধ্যে নম্বর দাও"+(k==="eva"?" অথবা ফাঁকা রাখো":""));el.reportValidity();valid=false}else{el.setCustomValidity("");v[k]=n}});if(!valid)return;
- let r=calc(s,v);saved[s.id]={...v,...r};localStorage.setItem("myResultMarks",JSON.stringify(saved));$("total").textContent=r.total;$("grade").textContent=r.grade??"দুই পত্র বাকি";$("gp").textContent=r.gp===null?"দুই পত্র বাকি":r.gp.toFixed(2);$("method").textContent="Excel সূত্র";$("explain").textContent=r.explain;$("output").classList.remove("hidden");renderSaved();
+ let r=calc(s,v);saved[s.id]={...v,...r};localStorage.setItem("myResultMarks_excel2025_v2",JSON.stringify(saved));$("total").textContent=r.total;$("grade").textContent=r.grade??"দুই পত্র বাকি";$("gp").textContent=r.gp===null?"দুই পত্র বাকি":r.gp.toFixed(2);$("method").textContent="Excel সূত্র";$("explain").textContent=r.explain;$("output").classList.remove("hidden");renderSaved();
 };
 $("overall").onclick=()=>{let required=["b1","b2","e1","e2","math","science","religion","ict","econ","history","geo"],missing=required.filter(id=>!saved[id]);if(missing.length){alert("আগে এই বিষয়গুলোর নম্বর হিসাব করো: "+missing.map(id=>subjects.find(s=>s.id===id).name).join(", "));return}
  let b=combinedBangla(),e=combinedEnglish(),ids=["math","science","religion","ict","econ","history","geo"],core=[b.gp,e.gp,...ids.map(id=>saved[id].gp)];
@@ -123,6 +123,6 @@ $("overall").onclick=()=>{let required=["b1","b2","e1","e2","math","science","re
  let avg=core.some(x=>x===0)?0:(core.every(x=>x===5)?5:(core.reduce((a,x)=>a+x,0)+optionalBonus)/9);
  $("ogp").textContent=avg.toFixed(2);$("ograde").textContent=avg>=5?"A+":avg>=4?"A":avg>=3.5?"A-":avg>=3?"B":avg>=2?"C":avg>=1?"D":"F";$("overallout").classList.remove("hidden");
 };
-$("clear").onclick=()=>{if(confirm("সব সংরক্ষিত নম্বর মুছে ফেলবে?")){saved={};localStorage.removeItem("myResultMarks");renderSaved();$("overallout").classList.add("hidden");render()}};
+$("clear").onclick=()=>{if(confirm("সব সংরক্ষিত নম্বর মুছে ফেলবে?")){saved={};localStorage.removeItem("myResultMarks_excel2025_v2");renderSaved();$("overallout").classList.add("hidden");render()}};
 sel.onchange=render;render();renderSaved();
 </script></body></html>
