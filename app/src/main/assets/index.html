@@ -348,7 +348,7 @@ function translatePage(){
   const base=originalBangla.get(node).trim();
   if(!base)continue;
   const translated=translations[base];
-  if(translated)node.nodeValue=appLanguage==="en"?originalBangla.get(node).replace(base,translated):originalBangla.get(node);
+  if(translated){const next=appLanguage==="en"?originalBangla.get(node).replace(base,translated):originalBangla.get(node);if(node.nodeValue!==next)node.nodeValue=next;}
  }
  document.documentElement.lang=appLanguage;
  document.querySelectorAll("#subject option").forEach(o=>{const s=subjects.find(x=>x.id===o.value);if(s)o.textContent=appLanguage==="en"?(subjectEnglish[s.id]||s.name):s.name});
