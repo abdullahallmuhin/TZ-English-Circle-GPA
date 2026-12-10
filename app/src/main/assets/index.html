@@ -235,7 +235,9 @@ $("calc").onclick=function(){
  const before=sel.value;
  originalCalcClick();
  const current=saved[before];
- if(current)saveHistory(subjects.find(x=>x.id===before),Object.fromEntries(subjects.find(x=>x.id===before).fields.map(([k])=>[k,Number($("f_"+k)?.value||0)])),current);
+ const subject=subjects.find(x=>x.id===before);
+ const inputsValid=subject.fields.every(([k])=>{const el=$("f_"+k);return el&&el.validity.valid;});
+ if(current&&inputsValid)saveHistory(subject,Object.fromEntries(subject.fields.map(([k])=>[k,Number($("f_"+k)?.value||0)])),current);
 };
 sel.onchange=render;render();renderSaved();renderHistory();
 
