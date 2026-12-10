@@ -167,7 +167,7 @@ $("overall").onclick=()=>{
  const sum=core.reduce((a,x)=>a+x,0),average=sum/9;
  // Excel DA formula: art GP first if >2; otherwise agriculture GP if >2.
  let bonus=0;if(saved.art?.gp>2)bonus=saved.art.gp-2;else if(saved.agri?.gp>2)bonus=saved.agri.gp-2;
- const avg=core.every(x=>x===5)?5:(sum+bonus)/9;
+ const avg=core.some(x=>x===0)?0:(core.every(x=>x===5)?5:(sum+bonus)/9);
  const overallGrade=avg>=5?"A+":avg>=4?"A":avg>=3.5?"A-":avg>=3?"B":avg>=2?"C":avg>=1?"D":"F";
  $("ogp").textContent=avg.toFixed(2);$("ograde").textContent=overallGrade;
  $("overallout").classList.remove("hidden");
