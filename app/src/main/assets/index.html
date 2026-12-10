@@ -18,10 +18,34 @@ button.secondary{background:var(--soft);color:var(--brand)}.result{display:grid;
 .metric{background:var(--soft);padding:12px;border-radius:12px}.metric small{display:block;color:var(--muted);font-size:11px}.metric b{font-size:22px}
 .note{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none}.subject-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.subject-row:last-child{border:0}.pill{font-size:11px;background:var(--soft);padding:4px 8px;border-radius:20px;color:var(--brand)}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:8px}
+
+/* Added usability features; calculation formulas below remain unchanged */
+body[data-theme="dark"]{--bg:#101916;--card:#182520;--ink:#e8f2ed;--muted:#a4b7ae;--brand:#55bd9d;--line:#30483e;--soft:#203b30}
+body[data-theme="dark"] input,body[data-theme="dark"] select{background:#13201b;color:var(--ink)}
+.toolbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.toolbar button{margin:0;padding:11px 8px;font-size:13px}
+.toolbar .secondary{background:var(--soft);color:var(--brand)}
+.offline-status{font-size:11px;text-align:center;color:var(--muted);margin:-4px 0 12px}
+.history-item{border:1px solid var(--line);border-radius:12px;padding:11px;margin:8px 0}
+.history-item b{display:block}.history-item small{color:var(--muted)}
+.history-actions{display:flex;gap:8px}.history-actions button{margin-top:8px}
+details.subject-detail{border-bottom:1px solid var(--line);padding:9px 0}
+details.subject-detail summary{cursor:pointer;font-weight:650}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:12px;color:var(--muted)}
+.modal-backdrop{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal-backdrop.open{display:flex}.modal-card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(440px,100%);max-height:80vh;overflow:auto}
+.modal-card h2{margin:0 0 10px}.modal-card button{margin-top:16px}
 </style></head>
 <body>
 <header><img src="tz-logo.svg" alt="TZ English Circle Logo" style="display:block;width:104px;height:104px;object-fit:contain;border-radius:50%;background:#fff;margin:0 auto 12px;box-shadow:0 4px 18px #001b1240"><small>PERSONAL • OFFLINE RESULT TOOL</small><h1>TZ English Circle GPA Calculator</h1><p>বিষয় নির্বাচন করো, নম্বর দাও—সঠিকভাবে ফলাফল হিসাব করো।</p></header>
 <main>
+<div class="toolbar">
+<button class="secondary" id="themeToggle" type="button">🌙 Dark Mode</button>
+<button class="secondary" id="historyJump" type="button">🕘 History</button>
+<button class="secondary" id="aboutOpen" type="button">ⓘ About App</button>
+</div>
+<div class="offline-status">● Offline Mode Ready · ইন্টারনেট ছাড়াই ব্যবহার করা যাবে</div>
+
 <section class="panel">
 <label for="subject">বিষয় নির্বাচন করো</label><select id="subject"></select>
 <div id="inputs" class="grid"></div>
@@ -48,6 +72,23 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px}
 <button class="secondary" id="clear">সব সংরক্ষিত নম্বর মুছুন</button>
 </section>
 <p class="note">গণনার নিয়ম “Final Print — 9_B Humanities — Half Yearly 2025” Excel ফাইলের সূত্র অনুযায়ী। 1ST EVA ঐচ্ছিক; ফাঁকা রাখলে Excel-এর মতো ০ ধরা হবে। বাংলা ও ইংরেজির দুই পত্রের নম্বর একত্রে গ্রেড হবে। চারু ও কারুকলা / কৃষিশিক্ষা ঐচ্ছিক বিষয়।</p>
+
+<section class="panel" id="historyPanel">
+<b>হিসাবের ইতিহাস</b>
+<p class="note">প্রতিটি হিসাব এখানে তারিখসহ সংরক্ষিত থাকবে। এটি শুধু এই ডিভাইসেই থাকবে।</p>
+<div id="historyList"><p class="note">এখনো কোনো ইতিহাস নেই।</p></div>
+<button class="secondary" id="clearHistory" type="button">ইতিহাস মুছুন</button>
+</section>
+<div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+ <div class="modal-card">
+  <h2 id="aboutTitle">TZ English Circle GPA Calculator</h2>
+  <p class="note">শিক্ষার্থীদের বিষয়ভিত্তিক নম্বর, গ্রেড ও GPA হিসাবের জন্য তৈরি একটি অফলাইন অ্যাপ।</p>
+  <p><b>প্রস্তুতকারক ও ডেভেলপার</b><br>Abdullah All Muhin</p>
+  <p><b>শিক্ষক</b><br>তৌহিদুজ্জামান তৌহিদ<br>Assistant Teacher in English<br>Nabarun Girls High School</p>
+  <p class="note">Version 1.3 · হিসাবের নিয়ম: সংযুক্ত Half Yearly Examination 2025 Excel workbook.</p>
+  <button id="aboutClose" type="button">বন্ধ করুন</button>
+ </div>
+</div>
 <footer><b>প্রস্তুতকারক ও ডেভেলপার:</b> Abdullah All Muhin<br><br><b>শিক্ষক:</b> Touhiduzzaman Touhid<br>Assistant Teacher in English<br>Nabarun Girls High School<br><span class="note">পূর্ববর্তী কর্মস্থল: যশোর কালেক্টরেট স্কুল এন্ড কলেজ</span><br><br>TZ English Circle GPA Calculator</footer>
 </main>
 <script>
@@ -185,5 +226,64 @@ $("clear").onclick=()=>{
   renderSaved();$("overallout").classList.add("hidden");render();
  }
 };
-sel.onchange=render;render();renderSaved();
+
+/* Keep subject calculation and Excel formula functions intact. */
+const originalRenderSaved=renderSaved;
+renderSaved=function(){originalRenderSaved();renderSubjectDetails()};
+const originalCalcClick=$("calc").onclick;
+$("calc").onclick=function(){
+ const before=sel.value;
+ originalCalcClick();
+ const current=saved[before];
+ if(current)saveHistory(subjects.find(x=>x.id===before),Object.fromEntries(subjects.find(x=>x.id===before).fields.map(([k])=>[k,Number($("f_"+k)?.value||0)])),current);
+};
+sel.onchange=render;render();renderSaved();renderHistory();
+
+
+/* Feature state and history storage */
+const HISTORY_KEY="tzEnglishCircleResultHistory_v1";
+let resultHistory=[];
+try{resultHistory=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");if(!Array.isArray(resultHistory))resultHistory=[]}catch(e){resultHistory=[]}
+function saveHistory(s,v,r){
+ const item={id:Date.now()+"_"+Math.random().toString(36).slice(2,7),subject:s.name,values:{...v},total:r.total,grade:r.grade,gp:r.gp,failed:r.failed,at:new Date().toISOString()};
+ resultHistory.unshift(item);resultHistory=resultHistory.slice(0,100);
+ try{localStorage.setItem(HISTORY_KEY,JSON.stringify(resultHistory))}catch(e){alert("ডিভাইসের স্টোরেজ পূর্ণ। ইতিহাস সংরক্ষণ করা যায়নি।")}
+ renderHistory();
+}
+function renderHistory(){
+ const box=$("historyList");if(!box)return;box.innerHTML="";
+ if(!resultHistory.length){box.innerHTML='<p class="note">এখনো কোনো ইতিহাস নেই।</p>';return}
+ resultHistory.forEach(item=>{
+  const d=document.createElement("div");d.className="history-item";
+  const title=document.createElement("b");title.textContent=item.subject+" · "+item.total+" নম্বর";
+  const sub=document.createElement("small");const date=new Date(item.at);sub.textContent=date.toLocaleString("bn-BD")+" · "+(item.grade||"দুই পত্রের ফলের অংশ")+(item.gp===null?"":" · GPA "+Number(item.gp).toFixed(2));
+  d.append(title,sub);box.append(d);
+ });
+}
+function renderSubjectDetails(){
+ const box=$("saved");if(!box)return;
+ const entries=subjects.filter(x=>saved[x.id]);if(!entries.length)return;
+ const heading=document.createElement("p");heading.className="note";heading.style.marginTop="14px";heading.textContent="বিষয়ভিত্তিক নম্বরের বিস্তারিত";box.append(heading);
+ entries.forEach(s=>{
+  const r=saved[s.id],d=document.createElement("details");d.className="subject-detail";
+  const summary=document.createElement("summary");summary.textContent=s.name+" — "+r.total+" নম্বর";
+  const grid=document.createElement("div");grid.className="detail-grid";
+  s.fields.forEach(([key,label,max])=>{const x=document.createElement("span");x.textContent=label+": "+(r[key]??0)+" / "+max;grid.append(x)});
+  const res=document.createElement("span");res.textContent="গ্রেড: "+(r.grade||"দুই পত্র বাকি");grid.append(res);
+  const gp=document.createElement("span");gp.textContent="গ্রেড পয়েন্ট: "+(r.gp===null?"—":Number(r.gp).toFixed(2));grid.append(gp);
+  d.append(summary,grid);box.append(d);
+ });
+}
+function setTheme(theme){
+ document.body.dataset.theme=theme;
+ try{localStorage.setItem("tzGpaTheme",theme)}catch(e){}
+ const btn=$("themeToggle");if(btn)btn.textContent=theme==="dark"?"☀️ Light Mode":"🌙 Dark Mode";
+}
+try{setTheme(localStorage.getItem("tzGpaTheme")==="dark"?"dark":"light")}catch(e){setTheme("light")}
+$("themeToggle").onclick=()=>setTheme(document.body.dataset.theme==="dark"?"light":"dark");
+$("historyJump").onclick=()=>$("historyPanel").scrollIntoView({behavior:"smooth",block:"start"});
+$("aboutOpen").onclick=()=>$("aboutModal").classList.add("open");
+$("aboutClose").onclick=()=>$("aboutModal").classList.remove("open");
+$("aboutModal").onclick=e=>{if(e.target===$("aboutModal"))$("aboutModal").classList.remove("open")};
+$("clearHistory").onclick=()=>{if(confirm("সব হিসাবের ইতিহাস মুছে ফেলবে?")){resultHistory=[];localStorage.removeItem(HISTORY_KEY);renderHistory()}};
 </script></body></html>
