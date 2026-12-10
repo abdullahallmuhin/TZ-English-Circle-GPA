@@ -67,6 +67,7 @@ const subjects=[
 const $=id=>document.getElementById(id),sel=$("subject");
 subjects.forEach(s=>{let o=document.createElement("option");o.value=s.id;o.textContent=s.name;sel.append(o)});
 let saved={};try{saved=JSON.parse(localStorage.getItem("myResultMarks_excel2025_v3")||"{}")||{}}catch(e){saved={}}
+const excelRound=n=>Math.floor(n+0.5);
 const gradePoint=g=>({"A+":5,"A":4,"A-":3.5,"B":3,"C":2,"D":1,"F":0}[g]??0);
 const grade100=n=>n>=79.5?"A+":n>=69.5?"A":n>=59.5?"A-":n>=49.5?"B":n>=39.5?"C":n>=32.5?"D":"F";
 const grade200=n=>n>=159.5?"A+":n>=139.5?"A":n>=119.5?"A-":n>=99.5?"B":n>=79.5?"C":n>=65.5?"D":"F";
@@ -86,32 +87,32 @@ function render(){
 function calculate(s,v){
  let total=0,failed=false,letter=null,explain="";
  if(s.kind==="bangla"){
-  total=Math.round((v.cq+v.mcq)*.7)+v.eva;
+  total=excelRound(((v.cq+v.mcq)*70)/100)+v.eva;
   explain="বাংলা "+(s.paper===1?"১ম":"২য়")+" পত্র: প্রথমে CQ+MCQ, তারপর মোটের ৭০% (ROUND), এরপর EVA যোগ। বাংলা দুই পত্রের মোট ২০০ নম্বরে একসঙ্গে গ্রেড হবে।";
   return {total,grade:null,gp:null,failed:false,explain};
  }
  if(s.kind==="english"){
-  total=Math.round(v.cq*.7)+v.eva;
+  total=excelRound((v.cq*70)/100)+v.eva;
   explain="ইংরেজি "+(s.paper===1?"১ম":"২য়")+" পত্র: CQ-এর ৭০% (ROUND) + EVA। দুই পত্রের মোট ২০০ নম্বরে একসঙ্গে গ্রেড হবে; Excel-এ আলাদা পত্রভিত্তিক পাস শর্ত নেই।";
   return {total,grade:null,gp:null,failed:false,explain};
  }
  if(s.kind==="ict"){
-  total=Math.round((v.pr+v.mcq)*.5)+v.eva;
+  total=excelRound(((v.pr+v.mcq)*50)/100)+v.eva;
   failed=v.pr<7.5||v.mcq<7.5;
   letter=failed?"F":gradeICT(total);
   explain="ICT: Practical+MCQ-এর যোগফলের ৫০% (ROUND) + EVA। Practical এবং MCQ—দুটিতেই কমপক্ষে ৭.৫ লাগবে।";
  }else if(s.kind==="art"){
-  total=Math.round((v.pr+v.combined)*.7)+v.eva;
+  total=excelRound(((v.pr+v.combined)*70)/100)+v.eva;
   failed=(v.pr+v.combined)<33;
   letter=failed?"F":grade100(total);
   explain="চারু ও কারুকলা: Practical + CQ/MCQ একত্রে (মোট ১০০), তার ৭০% (ROUND) + EVA। দুই অংশের যোগফল ৩৩-এর কম হলে F।";
  }else if(s.kind==="agri"){
-  total=Math.round((v.pr+v.cq+v.mcq)*.7)+v.eva;
+  total=excelRound(((v.pr+v.cq+v.mcq)*70)/100)+v.eva;
   failed=v.pr<13.5||v.cq<16.5||v.mcq<7.5;
   letter=failed?"F":grade100(total);
   explain="কৃষিশিক্ষা: Practical+CQ+MCQ-এর যোগফলের ৭০% (ROUND) + EVA। পৃথক পাস: Practical ১৩.৫, CQ ১৬.৫, MCQ ৭.৫।";
  }else{
-  total=Math.round((v.cq+v.mcq)*.7)+v.eva;
+  total=excelRound(((v.cq+v.mcq)*70)/100)+v.eva;
   failed=v.cq<s.pass[0]||v.mcq<s.pass[1];
   letter=failed?"F":grade100(total);
   explain=s.name+": CQ+MCQ-এর যোগফলের ৭০% (ROUND) + EVA। পৃথক পাস নম্বর: CQ "+s.pass[0]+" এবং MCQ "+s.pass[1]+"।";
