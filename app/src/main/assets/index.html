@@ -375,7 +375,6 @@ function setLanguage(lang){
 const menu=$("appMenu"),menuToggle=$("menuToggle");
 function toggleAppMenu(e){if(e){e.preventDefault();e.stopPropagation()}const open=menu.hidden;menu.hidden=!open;menuToggle.setAttribute("aria-expanded",String(open));}
 menuToggle.addEventListener("click",toggleAppMenu,{passive:false});
-menuToggle.addEventListener("touchend",e=>{e.preventDefault();toggleAppMenu(e)},{passive:false});
 menu.addEventListener("click",e=>e.stopPropagation());
 document.addEventListener("click",e=>{if(!menu.contains(e.target)&&!menuToggle.contains(e.target)){menu.hidden=true;menuToggle.setAttribute("aria-expanded","false")}});
 $("menuTheme").onclick=()=>{setTheme(document.body.dataset.theme==="dark"?"light":"dark");translatePage()};
