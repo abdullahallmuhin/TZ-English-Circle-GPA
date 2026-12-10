@@ -35,6 +35,8 @@ details.subject-detail summary{cursor:pointer;font-weight:650}
 .modal-backdrop{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
 .modal-backdrop.open{display:flex}.modal-card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(440px,100%);max-height:80vh;overflow:auto}
 .modal-card h2{margin:0 0 10px}.modal-card button{margin-top:16px}
+@media(max-width:380px){header{padding:16px 14px 28px}h1{font-size:20px}.toolbar{gap:5px}.toolbar button{font-size:11px;padding:10px 4px}.panel{padding:14px}.metric{padding:10px}.metric b{font-size:19px}}
+@media(min-width:520px){.toolbar button{padding:12px;font-size:14px}}
 </style></head>
 <body>
 <header><img src="tz-logo.svg" alt="TZ English Circle Logo" style="display:block;width:104px;height:104px;object-fit:contain;border-radius:50%;background:#fff;margin:0 auto 12px;box-shadow:0 4px 18px #001b1240"><small>PERSONAL • OFFLINE RESULT TOOL</small><h1>TZ English Circle GPA Calculator</h1><p>বিষয় নির্বাচন করো, নম্বর দাও—সঠিকভাবে ফলাফল হিসাব করো।</p></header>
@@ -85,7 +87,7 @@ details.subject-detail summary{cursor:pointer;font-weight:650}
   <p class="note">শিক্ষার্থীদের বিষয়ভিত্তিক নম্বর, গ্রেড ও GPA হিসাবের জন্য তৈরি একটি অফলাইন অ্যাপ।</p>
   <p><b>প্রস্তুতকারক ও ডেভেলপার</b><br>Abdullah All Muhin</p>
   <p><b>শিক্ষক</b><br>তৌহিদুজ্জামান তৌহিদ<br>Assistant Teacher in English<br>Nabarun Girls High School</p>
-  <p class="note">Version 1.3 · হিসাবের নিয়ম: সংযুক্ত Half Yearly Examination 2025 Excel workbook.</p>
+  <p class="note">Version 1.4 · হিসাবের নিয়ম: সংযুক্ত Half Yearly Examination 2025 Excel workbook.</p>
   <button id="aboutClose" type="button">বন্ধ করুন</button>
  </div>
 </div>
@@ -227,6 +229,11 @@ $("clear").onclick=()=>{
  }
 };
 
+/* Feature state and history storage */
+const HISTORY_KEY="tzEnglishCircleResultHistory_v1";
+let resultHistory=[];
+try{resultHistory=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");if(!Array.isArray(resultHistory))resultHistory=[]}catch(e){resultHistory=[]}
+
 /* Keep subject calculation and Excel formula functions intact. */
 const originalRenderSaved=renderSaved;
 renderSaved=function(){originalRenderSaved();renderSubjectDetails()};
@@ -242,10 +249,6 @@ $("calc").onclick=function(){
 sel.onchange=render;render();renderSaved();renderHistory();
 
 
-/* Feature state and history storage */
-const HISTORY_KEY="tzEnglishCircleResultHistory_v1";
-let resultHistory=[];
-try{resultHistory=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");if(!Array.isArray(resultHistory))resultHistory=[]}catch(e){resultHistory=[]}
 function saveHistory(s,v,r){
  const item={id:Date.now()+"_"+Math.random().toString(36).slice(2,7),subject:s.name,values:{...v},total:r.total,grade:r.grade,gp:r.gp,failed:r.failed,at:new Date().toISOString()};
  resultHistory.unshift(item);resultHistory=resultHistory.slice(0,100);
