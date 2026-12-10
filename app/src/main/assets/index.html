@@ -38,24 +38,24 @@ details.subject-detail summary{cursor:pointer;font-weight:650}
 @media(max-width:380px){header{padding:16px 14px 28px}h1{font-size:20px}.toolbar{gap:5px}.toolbar button{font-size:11px;padding:10px 4px}.panel{padding:14px}.metric{padding:10px}.metric b{font-size:19px}}
 @media(min-width:520px){.toolbar button{padding:12px;font-size:14px}}
 
-.menu-toggle{position:absolute;right:14px;top:14px;width:44px;height:44px;margin:0;padding:0;background:#ffffff20;color:#fff;font-size:30px;line-height:1;border:1px solid #ffffff45;border-radius:14px;z-index:110;display:flex;align-items:center;justify-content:center;touch-action:manipulation;pointer-events:auto;box-shadow:0 4px 14px #001b1220;cursor:pointer}
+header{position:relative;padding:12px 16px 28px;overflow:visible;text-align:center;min-height:0}
+.header-menu-anchor{height:48px;position:relative;display:flex;justify-content:flex-end;align-items:center;max-width:620px;margin:0 auto 8px}
+.menu-toggle{position:relative;inset:auto;width:44px;height:44px;flex:0 0 44px;margin:0;padding:0;background:#ffffff20;color:#fff;font-size:29px;line-height:1;border:1px solid #ffffff55;border-radius:12px;z-index:112;display:flex;align-items:center;justify-content:center;touch-action:manipulation;pointer-events:auto;box-shadow:0 3px 12px #001b1220;cursor:pointer}
 .menu-toggle:active{background:#ffffff35;transform:scale(.96)}
-header{position:relative;padding:24px 18px 30px;overflow:visible;text-align:center}
-header>img{width:82px!important;height:82px!important;margin:4px auto 12px!important}
-header h1{max-width:420px;margin:8px auto;font-size:clamp(20px,5vw,25px);line-height:1.25;padding:0 28px}
+header>img{width:82px!important;height:82px!important;margin:0 auto 12px!important}
+header h1{max-width:420px;margin:8px auto;font-size:clamp(20px,5vw,25px);line-height:1.25;padding:0 12px}
 header p{max-width:420px;margin:6px auto 0;line-height:1.55}
-.app-menu{position:absolute;right:14px;top:66px;width:min(250px,calc(100vw - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:9px;box-shadow:0 16px 42px #001b1250;z-index:111;pointer-events:auto;max-height:70vh;overflow:auto;transform-origin:top right;animation:menuIn .16s ease-out}
-@keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-.app-menu[hidden]{display:none}
-.app-menu>button{display:block;width:100%;text-align:left;margin:0;padding:11px 10px;background:transparent;color:var(--ink);font-size:14px;font-weight:600;border-radius:9px}
+.app-menu{position:absolute;right:0;top:50px;width:min(250px,calc(100vw - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 14px 36px #001b1250;z-index:113;pointer-events:auto;max-height:65vh;overflow:auto;transform-origin:top right}
+.app-menu[hidden]{display:none!important}
+.app-menu>button{display:block;width:100%;min-height:44px;text-align:left;margin:0;padding:11px 10px;background:transparent;color:var(--ink);font-size:14px;font-weight:650;border-radius:9px;cursor:pointer;touch-action:manipulation}
 .app-menu>button:active,.lang-choice:active{background:var(--soft)}
 .menu-language{border-top:1px solid var(--line);margin-top:5px;padding:10px 8px 5px;font-size:13px;color:var(--muted)}
 .menu-language>div{display:flex;gap:7px;margin-top:8px}
-.lang-choice{flex:1;margin:0;padding:8px 5px;background:var(--soft);color:var(--brand);font-size:13px;border-radius:8px}
+.lang-choice{flex:1;min-height:40px;margin:0;padding:8px 5px;background:var(--soft);color:var(--brand);font-size:13px;border-radius:8px;cursor:pointer;touch-action:manipulation}
 .lang-choice.active{outline:2px solid var(--brand)}
 </style></head>
 <body>
-<header><button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">⋮</button><div id="appMenu" class="app-menu" hidden><button type="button" id="menuTheme">🌙 Dark Mode</button><button type="button" id="menuHistory">🕘 History</button><button type="button" id="menuAbout">ⓘ About App</button><div class="menu-language"><span id="languageLabel">Language</span><div><button type="button" id="langBn" class="lang-choice">বাংলা</button><button type="button" id="langEn" class="lang-choice">English</button></div></div></div><img src="tz-logo.svg" alt="TZ English Circle Logo" style="display:block;width:104px;height:104px;object-fit:contain;border-radius:50%;background:#fff;margin:0 auto 12px"><small>PERSONAL • OFFLINE RESULT TOOL</small><h1>TZ English Circle GPA Calculator</h1><p>বিষয় নির্বাচন করো, নম্বর দাও—সঠিকভাবে ফলাফল হিসাব করো।</p></header>
+<header><div class="header-menu-anchor"><button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">⋮</button><div id="appMenu" class="app-menu" hidden><button type="button" id="menuTheme">🌙 Dark Mode</button><button type="button" id="menuHistory">🕘 History</button><button type="button" id="menuAbout">ⓘ About App</button><div class="menu-language"><span id="languageLabel">Language</span><div><button type="button" id="langBn" class="lang-choice">বাংলা</button><button type="button" id="langEn" class="lang-choice">English</button></div></div></div></div><img src="tz-logo.svg" alt="TZ English Circle Logo" style="display:block;width:104px;height:104px;object-fit:contain;border-radius:50%;background:#fff;margin:0 auto 12px"><small>PERSONAL • OFFLINE RESULT TOOL</small><h1>TZ English Circle GPA Calculator</h1><p>বিষয় নির্বাচন করো, নম্বর দাও—সঠিকভাবে ফলাফল হিসাব করো।</p></header>
 <main>
 
 <div class="offline-status">● Offline Mode Ready · ইন্টারনেট ছাড়াই ব্যবহার করা যাবে</div>
@@ -377,16 +377,17 @@ function setLanguage(lang){
  renderSaved();
  renderHistory();
 }
-const menu=$("appMenu"),menuToggle=$("menuToggle");
-function toggleAppMenu(e){if(e){e.preventDefault();e.stopPropagation()}const open=menu.hidden;menu.hidden=!open;menuToggle.setAttribute("aria-expanded",String(open));}
-menuToggle.addEventListener("click",toggleAppMenu,{passive:false});
+const menu=$("appMenu"),menuToggle=$("menuToggle"),menuAnchor=menuToggle.parentElement;
+function closeAppMenu(){menu.hidden=true;menuToggle.setAttribute("aria-expanded","false")}
+function toggleAppMenu(e){e.preventDefault();e.stopPropagation();const willOpen=menu.hidden;menu.hidden=!willOpen;menuToggle.setAttribute("aria-expanded",String(willOpen));}
+menuToggle.addEventListener("click",toggleAppMenu);
 menu.addEventListener("click",e=>e.stopPropagation());
-document.addEventListener("click",e=>{if(!menu.contains(e.target)&&!menuToggle.contains(e.target)){menu.hidden=true;menuToggle.setAttribute("aria-expanded","false")}});
-$("menuTheme").onclick=()=>{setTheme(document.body.dataset.theme==="dark"?"light":"dark");translatePage()};
-$("menuHistory").onclick=()=>{menu.hidden=true;$("historyPanel").scrollIntoView({behavior:"smooth",block:"start"})};
-$("menuAbout").onclick=()=>{menu.hidden=true;$("aboutModal").classList.add("open")};
-$("langBn").onclick=()=>setLanguage("bn");
-$("langEn").onclick=()=>setLanguage("en");
+document.addEventListener("click",e=>{if(!menuAnchor.contains(e.target))closeAppMenu()});
+$("menuTheme").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();setTheme(document.body.dataset.theme==="dark"?"light":"dark");translatePage();closeAppMenu()});
+$("menuHistory").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeAppMenu();$("historyPanel").scrollIntoView({behavior:"smooth",block:"start"})});
+$("menuAbout").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeAppMenu();$("aboutModal").classList.add("open")});
+$("langBn").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();setLanguage("bn")});
+$("langEn").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();setLanguage("en")});
 const languageObserver=new MutationObserver(()=>{if(appLanguage==="en")translatePage()});
 languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
 const oldRenderForLanguage=render;
