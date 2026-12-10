@@ -52,8 +52,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px}
 const subjects=[
 {id:"b1",name:"বাংলা ১ম পত্র",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"bangla",paper:1},
 {id:"b2",name:"বাংলা ২য় পত্র",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"bangla",paper:2},
-{id:"e1",name:"ইংরেজি ১ম পত্র",fields:[["cq","CQ",100],["eva","1st EVA",30]],kind:"english",paper:1},
-{id:"e2",name:"ইংরেজি ২য় পত্র",fields:[["cq","CQ",100],["eva","1st EVA",30]],kind:"english",paper:2},
+{id:"e1",name:"ইংরেজি ১ম পত্র",fields:[["cq","CQ",100],["eva","1st EVA",30]],kind:"english"},
+{id:"e2",name:"ইংরেজি ২য় পত্র",fields:[["cq","CQ",100],["eva","1st EVA",30]],kind:"english"},
 {id:"math",name:"গণিত",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"standard",pass:[22.5,9.5]},
 {id:"science",name:"বিজ্ঞান",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"standard",pass:[23,10]},
 {id:"religion",name:"ধর্ম",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"standard",pass:[23,10]},
@@ -61,80 +61,66 @@ const subjects=[
 {id:"econ",name:"অর্থনীতি",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"standard",pass:[23,10]},
 {id:"history",name:"ইতিহাস",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"standard",pass:[22.5,9.5]},
 {id:"geo",name:"ভূগোল",fields:[["cq","CQ",70],["mcq","MCQ",30],["eva","1st EVA",30]],kind:"standard",pass:[22.5,9.5]},
-{id:"art",name:"চারু ও কারুকলা",fields:[["pr","Practical",25],["combined","CQ+MCQ (একত্রে)",75],["eva","1st EVA",15]],kind:"art",optional:true},
+{id:"art",name:"চারু ও কারুকলা",fields:[["pr","Practical",25],["combined","CQ + MCQ (একত্রে)",75],["eva","1st EVA",15]],kind:"art",optional:true},
 {id:"agri",name:"কৃষিশিক্ষা",fields:[["pr","Practical",25],["cq","CQ",50],["mcq","MCQ",25],["eva","1st EVA",30]],kind:"agri",optional:true}
 ];
 const $=id=>document.getElementById(id),sel=$("subject");
 subjects.forEach(s=>{let o=document.createElement("option");o.value=s.id;o.textContent=s.name;sel.append(o)});
-let saved=JSON.parse(localStorage.getItem("myResultMarks")||"{}");
+let saved={};try{saved=JSON.parse(localStorage.getItem("myResultMarks")||"{}")||{}}catch(e){saved={}}
+const gradePoint=g=>({"A+":5,"A":4,"A-":3.5,"B":3,"C":2,"D":1,"F":0}[g]??0);
+function grade(total){return total>=79.5?"A+":total>=69.5?"A":total>=59.5?"A-":total>=49.5?"B":total>=39.5?"C":total>=32.5?"D":"F"}
 function render(){let s=subjects.find(x=>x.id===sel.value);$("inputs").innerHTML="";
 s.fields.forEach(([key,label,max])=>{let d=document.createElement("div");d.className="field";let l=document.createElement("label");l.innerHTML=label+' <span class="hint">/ '+max+(key==="eva"?" · ঐচ্ছিক":"")+'</span>';let i=document.createElement("input");i.type="number";i.min=0;i.max=max;i.step="any";i.inputMode="decimal";i.id="f_"+key;i.placeholder=key==="eva"?"না দিলেও চলবে":"নম্বর লিখুন";i.value=saved[s.id]?.[key]??"";d.append(l,i);$("inputs").append(d)});
-$("output").classList.add("hidden");$("explain").textContent="EVA নম্বর দেওয়া ঐচ্ছিক। ফাঁকা রাখলে ০ ধরা হবে। Excel-এর বিষয়ভিত্তিক নিয়ম প্রয়োগ হবে।"}
-function gpGrade(g){return g==="A+"?5:g==="A"?4:g==="A-"?3.5:g==="B"?3:g==="C"?2:g==="D"?1:0}
-function grade(total){return total>=79.5?"A+":total>=69.5?"A":total>=59.5?"A-":total>=49.5?"B":total>=39.5?"C":total>=32.5?"D":"F"}
-function paperValue(s,v){return s.kind==="bangla"?Math.round((v.cq+v.mcq)*.7)+v.eva:Math.round(v.cq*.7)+v.eva}
+$("output").classList.add("hidden");$("explain").textContent="EVA নম্বর দেওয়া ঐচ্ছিক। ফাঁকা রাখলে ০ ধরা হবে। বিষয়ভিত্তিক Excel সূত্র প্রয়োগ হবে।"}
 function calc(s,v){
- let total=0,g="F",explain="";
+ let total=0,failed=false,explain="";
  if(s.kind==="bangla"){
-  total=paperValue(s,v);
-  g="দুই পত্র একসাথে";
-  explain="Excel সূত্রে বাংলা ১ম ও ২য় পত্রের মোট নম্বর একত্রে গ্রেড হয়। আলাদা পত্রের ফল GPA নয়।";
- }else if(s.kind==="english"){
-  total=paperValue(s,v);
-  g="দুই পত্র একসাথে";
-  explain="Excel সূত্রে ইংরেজি ১ম ও ২য় পত্রের নম্বর একত্রে গ্রেড হয়।";
- }else if(s.kind==="ict"){
-  total=Math.round((v.pr+v.mcq)*.5)+v.eva;
-  g=(v.pr<7.5||v.mcq<7.5)?"F":(total>=39.5?"A+":total>=34.5?"A":total>=29.5?"A-":total>=25.5?"B":total>=19.5?"C":total>=16.5?"D":"F");
-  explain="Excel: (Practical + MCQ)-এর ৫০% ROUND করে + EVA; Practical ও MCQ-তে পৃথক পাস নম্বর ৭.৫।";
- }else if(s.kind==="art"){
-  total=Math.round((v.pr+v.combined)*.7)+v.eva;g=grade(total);
-  explain="Excel: (Practical + CQ/MCQ একত্রে)-এর ৭০% ROUND করে + EVA।";
- }else if(s.kind==="agri"){
-  total=Math.round((v.pr+v.cq+v.mcq)*.7)+v.eva;
-  g=(v.pr<13.5||v.cq<16.5||v.mcq<7.5)?"F":grade(total);
-  explain="Excel: Practical + CQ + MCQ-এর ৭০% ROUND করে + EVA; তিন অংশে পৃথক পাস শর্ত।";
- }else{
   total=Math.round((v.cq+v.mcq)*.7)+v.eva;
-  g=(v.cq<s.pass[0]||v.mcq<s.pass[1])?"F":grade(total);
-  explain="Excel: (CQ + MCQ)-এর ৭০% ROUND করে + EVA; বিষয়ভিত্তিক পৃথক পাস নম্বর প্রযোজ্য।";
+  explain="বাংলা: ROUND((CQ + MCQ) × 70%) + EVA। দুই পত্রের নম্বর একত্রে গ্রেড হবে; ১ম পত্রে CQ ২২.৫ ও MCQ ১০, ২য় পত্রে CQ ২২.৫ ও MCQ ৯.৫-এর নিচে হলে F।";
+  return {total,grade:null,gp:null,failed:false,explain};
  }
- return {total,grade:g,gp:["A+","A","A-","B","C","D","F"].includes(g)?gpGrade(g):null,explain};
+ if(s.kind==="english"){
+  total=Math.round(v.cq*.7)+v.eva;
+  explain="ইংরেজি: ROUND(CQ × 70%) + EVA। ১ম ও ২য় পত্রের মোট নম্বর যোগ করে একত্রে গ্রেড হবে।";
+  return {total,grade:null,gp:null,failed:false,explain};
+ }
+ if(s.kind==="ict"){
+  total=Math.round((v.pr+v.mcq)*.5)+v.eva;failed=v.pr<7.5||v.mcq<7.5;
+  let g=failed?"F":(total>=39.5?"A+":total>=34.5?"A":total>=29.5?"A-":total>=25.5?"B":total>=19.5?"C":total>=16.5?"D":"F");
+  explain="ICT: ROUND((Practical + MCQ) × 50%) + EVA। Practical ও MCQ উভয়টিতে কমপক্ষে ৭.৫ পেতে হবে।";
+  return {total,grade:g,gp:gradePoint(g),failed,explain};
+ }
+ if(s.kind==="art"){
+  total=Math.round((v.pr+v.combined)*.7)+v.eva;failed=(v.pr+v.combined)<33;
+  let g=failed?"F":grade(total);
+  explain="চারু ও কারুকলা: ROUND((Practical + CQ/MCQ একত্রে) × 70%) + EVA। Practical ও CQ+MCQ মিলিয়ে কমপক্ষে ৩৩ হতে হবে।";
+  return {total,grade:g,gp:gradePoint(g),failed,explain};
+ }
+ if(s.kind==="agri"){
+  total=Math.round((v.pr+v.cq+v.mcq)*.7)+v.eva;failed=v.pr<13.5||v.cq<16.5||v.mcq<7.5;
+  let g=failed?"F":grade(total);
+  explain="কৃষিশিক্ষা: ROUND((Practical + CQ + MCQ) × 70%) + EVA। পৃথক পাস: Practical ১৩.৫, CQ ১৬.৫, MCQ ৭.৫।";
+  return {total,grade:g,gp:gradePoint(g),failed,explain};
+ }
+ total=Math.round((v.cq+v.mcq)*.7)+v.eva;failed=v.cq<s.pass[0]||v.mcq<s.pass[1];
+ let g=failed?"F":grade(total);
+ explain="এই বিষয়ের সূত্র: ROUND((CQ + MCQ) × 70%) + EVA। পৃথক পাস নম্বর: CQ "+s.pass[0]+" এবং MCQ "+s.pass[1]+"।";
+ return {total,grade:g,gp:gradePoint(g),failed,explain};
 }
-$("calc").onclick=()=>{
- let s=subjects.find(x=>x.id===sel.value),v={},valid=true;
- s.fields.forEach(([k,l,max])=>{let el=$("f_"+k),raw=el.value,n=raw===""?(k==="eva"?0:NaN):Number(raw);
- if(!Number.isFinite(n)||n<0||n>max){el.setCustomValidity("০ থেকে "+max+"-এর মধ্যে নম্বর দাও"+(k==="eva"?" অথবা ফাঁকা রাখো":""));el.reportValidity();valid=false}else{el.setCustomValidity("");v[k]=n}});
- if(!valid)return;
- let r=calc(s,v);saved[s.id]={...v,...r};localStorage.setItem("myResultMarks",JSON.stringify(saved));
- $("total").textContent=r.total;$("grade").textContent=r.grade;$("gp").textContent=r.gp===null?"দুই পত্র বাকি":r.gp.toFixed(2);$("method").textContent="Excel সূত্র";$("explain").textContent=r.explain;$("output").classList.remove("hidden");renderSaved();
+function combinedBangla(){let a=saved.b1,b=saved.b2;if(!a||!b)return null;let fail=a.cq<22.5||a.mcq<10||b.cq<22.5||b.mcq<9.5;let n=a.total+b.total,g=fail?"F":(n>=159.5?"A+":n>=139.5?"A":n>=119.5?"A-":n>=99.5?"B":n>=79.5?"C":n>=65.5?"D":"F");return {total:n,grade:g,gp:gradePoint(g),failed:fail}}
+function combinedEnglish(){let a=saved.e1,b=saved.e2;if(!a||!b)return null;let n=a.total+b.total,g=n>=159.5?"A+":n>=139.5?"A":n>=119.5?"A-":n>=99.5?"B":n>=79.5?"C":n>=65.5?"D":"F";return {total:n,grade:g,gp:gradePoint(g),failed:false}}
+function renderSaved(){let box=$("saved");box.innerHTML="";let entries=subjects.filter(s=>saved[s.id]);if(!entries.length){box.innerHTML='<p class="note">এখনো কোনো বিষয় হিসাব করা হয়নি।</p>';return}
+ entries.forEach(s=>{let r=saved[s.id],d=document.createElement("div");d.className="subject-row";let display=(r.gp===null?"দুই পত্রের গ্রেড অপেক্ষমাণ":r.grade+" · "+r.gp.toFixed(2));d.innerHTML="<span>"+s.name+"</span><span><b>"+r.total+"</b> · "+display+"</span>";box.append(d)});
+ let b=combinedBangla(),e=combinedEnglish();if(b){let d=document.createElement("div");d.className="subject-row";d.innerHTML="<b>বাংলা (দুই পত্র)</b><span>"+b.total+" · "+b.grade+" · "+b.gp.toFixed(2)+"</span>";box.append(d)}if(e){let d=document.createElement("div");d.className="subject-row";d.innerHTML="<b>ইংরেজি (দুই পত্র)</b><span>"+e.total+" · "+e.grade+" · "+e.gp.toFixed(2)+"</span>";box.append(d)}
+}
+$("calc").onclick=()=>{let s=subjects.find(x=>x.id===sel.value),v={},valid=true;
+ s.fields.forEach(([k,l,max])=>{let el=$("f_"+k),raw=el.value,n=raw===""?(k==="eva"?0:NaN):Number(raw);if(!Number.isFinite(n)||n<0||n>max){el.setCustomValidity("০ থেকে "+max+"-এর মধ্যে নম্বর দাও"+(k==="eva"?" অথবা ফাঁকা রাখো":""));el.reportValidity();valid=false}else{el.setCustomValidity("");v[k]=n}});if(!valid)return;
+ let r=calc(s,v);saved[s.id]={...v,...r};localStorage.setItem("myResultMarks",JSON.stringify(saved));$("total").textContent=r.total;$("grade").textContent=r.grade??"দুই পত্র বাকি";$("gp").textContent=r.gp===null?"দুই পত্র বাকি":r.gp.toFixed(2);$("method").textContent="Excel সূত্র";$("explain").textContent=r.explain;$("output").classList.remove("hidden");renderSaved();
 };
-function combinedBangla(){
- let a=saved.b1,b=saved.b2;if(!a||!b)return null;
- let fail=a.cq<22.5||a.mcq<10||b.cq<22.5||b.mcq<9.5;
- let n=a.total+b.total,g=fail?"F":(n>=159.5?"A+":n>=139.5?"A":n>=119.5?"A-":n>=99.5?"B":n>=79.5?"C":n>=65.5?"D":"F");
- return {total:n,grade:g,gp:gpGrade(g)};
-}
-function combinedEnglish(){
- let a=saved.e1,b=saved.e2;if(!a||!b)return null;
- let n=a.total+b.total,g=n>=159.5?"A+":n>=139.5?"A":n>=119.5?"A-":n>=99.5?"B":n>=79.5?"C":n>=65.5?"D":"F";
- return {total:n,grade:g,gp:gpGrade(g)};
-}
-function renderSaved(){let box=$("saved");box.innerHTML="";let entries=subjects.filter(s=>saved[s.id]);
- if(!entries.length){box.innerHTML='<p class="note">এখনো কোনো বিষয় হিসাব করা হয়নি।</p>';return}
- entries.forEach(s=>{let r=saved[s.id],d=document.createElement("div");d.className="subject-row";d.innerHTML="<span>"+s.name+"</span><span><b>"+r.total+"</b> · "+(r.gp===null?"একত্রে গ্রেড":r.grade+" · "+r.gp.toFixed(2))+"</span>";box.append(d)});
- let b=combinedBangla(),e=combinedEnglish();
- if(b){let d=document.createElement("div");d.className="subject-row";d.innerHTML="<b>বাংলা (দুই পত্র)</b><span>"+b.total+" · "+b.grade+" · "+b.gp.toFixed(2)+"</span>";box.append(d)}
- if(e){let d=document.createElement("div");d.className="subject-row";d.innerHTML="<b>ইংরেজি (দুই পত্র)</b><span>"+e.total+" · "+e.grade+" · "+e.gp.toFixed(2)+"</span>";box.append(d)}
-}
-$("overall").onclick=()=>{
- let required=["b1","b2","e1","e2","math","science","religion","ict","econ","history","geo"],missing=required.filter(id=>!saved[id]);
- if(missing.length){alert("আগে এই বিষয়গুলোর নম্বর হিসাব করো: "+missing.map(id=>subjects.find(s=>s.id===id).name).join(", "));return}
- let b=combinedBangla(),e=combinedEnglish(),ids=["math","science","religion","ict","econ","history","geo"];
- let gps=[b.gp,e.gp,...ids.map(id=>saved[id].gp)];
- let opt=[saved.art?.gp,saved.agri?.gp].filter(x=>x!==null&&x!==undefined);
- let bonus=opt.length?Math.max(0,Math.max(...opt)-2):0;
- let avg=(gps.reduce((a,x)=>a+x,0)+bonus)/9;
+$("overall").onclick=()=>{let required=["b1","b2","e1","e2","math","science","religion","ict","econ","history","geo"],missing=required.filter(id=>!saved[id]);if(missing.length){alert("আগে এই বিষয়গুলোর নম্বর হিসাব করো: "+missing.map(id=>subjects.find(s=>s.id===id).name).join(", "));return}
+ let b=combinedBangla(),e=combinedEnglish(),ids=["math","science","religion","ict","econ","history","geo"],core=[b.gp,e.gp,...ids.map(id=>saved[id].gp)];
+ let optionalBonus=0;if(saved.art&&saved.art.gp>2)optionalBonus=saved.art.gp-2;else if(saved.agri&&saved.agri.gp>2)optionalBonus=saved.agri.gp-2;
+ let avg=core.some(x=>x===0)?0:(core.every(x=>x===5)?5:(core.reduce((a,x)=>a+x,0)+optionalBonus)/9);
  $("ogp").textContent=avg.toFixed(2);$("ograde").textContent=avg>=5?"A+":avg>=4?"A":avg>=3.5?"A-":avg>=3?"B":avg>=2?"C":avg>=1?"D":"F";$("overallout").classList.remove("hidden");
 };
 $("clear").onclick=()=>{if(confirm("সব সংরক্ষিত নম্বর মুছে ফেলবে?")){saved={};localStorage.removeItem("myResultMarks");renderSaved();$("overallout").classList.add("hidden");render()}};
