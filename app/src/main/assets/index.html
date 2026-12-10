@@ -348,7 +348,7 @@ function translatePage(){
   const base=originalBangla.get(node).trim();
   if(!base)continue;
   const translated=translations[base];
-  if(translated)node.nodeValue=node.nodeValue.replace(base,appLanguage==="en"?translated:base);
+  if(translated)node.nodeValue=appLanguage==="en"?originalBangla.get(node).replace(base,translated):originalBangla.get(node);
  }
  document.documentElement.lang=appLanguage;
  document.querySelectorAll("#subject option").forEach(o=>{const s=subjects.find(x=>x.id===o.value);if(s)o.textContent=appLanguage==="en"?(subjectEnglish[s.id]||s.name):s.name});
@@ -375,7 +375,7 @@ function setLanguage(lang){
 const menu=$("appMenu"),menuToggle=$("menuToggle");
 menuToggle.onclick=()=>{const open=menu.hidden;menu.hidden=!open;menuToggle.setAttribute("aria-expanded",String(open))};
 document.addEventListener("click",e=>{if(!menu.contains(e.target)&&e.target!==menuToggle){menu.hidden=true;menuToggle.setAttribute("aria-expanded","false")}});
-$("menuTheme").onclick=()=>{$("themeToggle").click();translatePage()};
+$("menuTheme").onclick=()=>{setTheme(document.body.dataset.theme==="dark"?"light":"dark");translatePage()};
 $("menuHistory").onclick=()=>{menu.hidden=true;$("historyPanel").scrollIntoView({behavior:"smooth",block:"start"})};
 $("menuAbout").onclick=()=>{menu.hidden=true;$("aboutModal").classList.add("open")};
 $("langBn").onclick=()=>setLanguage("bn");
