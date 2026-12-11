@@ -38,24 +38,28 @@ details.subject-detail summary{cursor:pointer;font-weight:650}
 @media(max-width:380px){header{padding:16px 14px 28px}h1{font-size:20px}.toolbar{gap:5px}.toolbar button{font-size:11px;padding:10px 4px}.panel{padding:14px}.metric{padding:10px}.metric b{font-size:19px}}
 @media(min-width:520px){.toolbar button{padding:12px;font-size:14px}}
 
-header{position:relative;padding:12px 16px 28px;overflow:visible;text-align:center;min-height:0}
-.header-menu-anchor{height:48px;position:relative;display:flex;justify-content:flex-end;align-items:center;max-width:620px;margin:0 auto 8px}
-.menu-toggle{position:relative;inset:auto;width:44px;height:44px;flex:0 0 44px;margin:0;padding:0;background:#ffffff20;color:#fff;font-size:29px;line-height:1;border:1px solid #ffffff55;border-radius:12px;z-index:112;display:flex;align-items:center;justify-content:center;touch-action:manipulation;pointer-events:auto;box-shadow:0 3px 12px #001b1220;cursor:pointer}
-.menu-toggle:active{background:#ffffff35;transform:scale(.96)}
-header>img{width:82px!important;height:82px!important;margin:0 auto 12px!important}
-header h1{max-width:420px;margin:8px auto;font-size:clamp(20px,5vw,25px);line-height:1.25;padding:0 12px}
-header p{max-width:420px;margin:6px auto 0;line-height:1.55}
-.app-menu{position:absolute;right:0;top:50px;width:min(250px,calc(100vw - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 14px 36px #001b1250;z-index:113;pointer-events:auto;max-height:65vh;overflow:auto;transform-origin:top right}
-.app-menu[hidden]{display:none!important}
-.app-menu>button{display:block;width:100%;min-height:44px;text-align:left;margin:0;padding:11px 10px;background:transparent;color:var(--ink);font-size:14px;font-weight:650;border-radius:9px;cursor:pointer;touch-action:manipulation}
-.app-menu>button:active,.lang-choice:active{background:var(--soft)}
-.menu-language{border-top:1px solid var(--line);margin-top:5px;padding:10px 8px 5px;font-size:13px;color:var(--muted)}
-.menu-language>div{display:flex;gap:7px;margin-top:8px}
-.lang-choice{flex:1;min-height:40px;margin:0;padding:8px 5px;background:var(--soft);color:var(--brand);font-size:13px;border-radius:8px;cursor:pointer;touch-action:manipulation}
-.lang-choice.active{outline:2px solid var(--brand)}
+header.hero{position:relative;background:linear-gradient(145deg,#075747,#176f5c);color:#fff;padding:28px 24px 62px;border-radius:0 0 48px 48px;text-align:left;min-height:0;overflow:hidden}
+header.hero .hero-logo{display:block;width:170px;height:170px;object-fit:contain;margin:0 auto 22px;border-radius:50%;background:#fff}
+header.hero small{display:block;font-size:13px;letter-spacing:.2px;opacity:.82}
+header.hero h1{max-width:540px;margin:10px 0;font-size:clamp(22px,5.5vw,29px);line-height:1.28;padding:0}
+header.hero p{max-width:580px;margin:8px 0 0;font-size:17px;line-height:1.55;opacity:.92}
+.toolbar{position:relative;z-index:3;max-width:620px;margin:-30px auto 12px;padding:0 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.toolbar button{min-height:48px;margin:0;padding:10px 5px;border-radius:24px;background:#e7f3ef;color:#176653;font-size:13px;font-weight:600;box-shadow:0 3px 12px #0d463010}
+.toolbar button:active{transform:scale(.98)}
+@media(max-width:380px){header.hero{padding:24px 16px 58px}header.hero .hero-logo{width:150px;height:150px;margin-bottom:20px}header.hero h1{font-size:22px}.toolbar{gap:6px;padding:0 12px}.toolbar button{font-size:11px;min-height:46px}}
 </style></head>
 <body>
-<header><div class="header-menu-anchor"><button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">⋮</button><div id="appMenu" class="app-menu" hidden><button type="button" id="menuTheme">🌙 Dark Mode</button><button type="button" id="menuHistory">🕘 History</button><button type="button" id="menuAbout">ⓘ About App</button><div class="menu-language"><span id="languageLabel">Language</span><div><button type="button" id="langBn" class="lang-choice">বাংলা</button><button type="button" id="langEn" class="lang-choice">English</button></div></div></div></div><img src="tz-logo.svg" alt="TZ English Circle Logo" style="display:block;width:104px;height:104px;object-fit:contain;border-radius:50%;background:#fff;margin:0 auto 12px"><small>PERSONAL • OFFLINE RESULT TOOL</small><h1>TZ English Circle GPA Calculator</h1><p>বিষয় নির্বাচন করো, নম্বর দাও—সঠিকভাবে ফলাফল হিসাব করো।</p></header>
+<header class="hero">
+<img src="tz-logo.svg" alt="TZ English Circle Logo" class="hero-logo">
+<small>PERSONAL • OFFLINE RESULT TOOL</small>
+<h1>TZ English Circle GPA Calculator</h1>
+<p>বিষয় নির্বাচন করো, নম্বর দাও—সঠিকভাবে ফলাফল হিসাব করো।</p>
+</header>
+<nav class="toolbar" aria-label="App shortcuts">
+<button type="button" class="secondary" id="toolbarTheme">🌙 Dark Mode</button>
+<button type="button" class="secondary" id="toolbarHistory">🕘 History</button>
+<button type="button" class="secondary" id="toolbarAbout">ⓘ About App</button>
+</nav>
 <main>
 
 <div class="offline-status">● Offline Mode Ready · ইন্টারনেট ছাড়াই ব্যবহার করা যাবে</div>
@@ -304,95 +308,16 @@ $("aboutClose").onclick=()=>$("aboutModal").classList.remove("open");
 $("aboutModal").onclick=e=>{if(e.target===$("aboutModal"))$("aboutModal").classList.remove("open")};
 $("clearHistory").onclick=()=>{if(confirm("সব হিসাবের ইতিহাস মুছে ফেলবে?")){resultHistory=[];localStorage.removeItem(HISTORY_KEY);renderHistory()}};
 
-/* Three-dot menu and Bengali/English interface language */
-const LANG_KEY="tzGpaLanguage_v1";
-let appLanguage="bn";
-try{appLanguage=localStorage.getItem(LANG_KEY)==="en"?"en":"bn"}catch(e){}
-const translations={
-"PERSONAL • OFFLINE RESULT TOOL":"PERSONAL • OFFLINE RESULT TOOL",
-"বিষয় নির্বাচন করো, নম্বর দাও—সঠিকভাবে ফলাফল হিসাব করো।":"Select subjects, enter marks, and calculate your result accurately.",
-"Offline Mode Ready · ইন্টারনেট ছাড়াই ব্যবহার করা যাবে":"Offline Mode Ready · Works without internet",
-"বিষয় নির্বাচন করো":"Select Subject",
-"হিসাব দেখাও":"Calculate Result",
-"প্রাপ্ত মোট নম্বর":"Total Marks",
-"লেটার গ্রেড":"Letter Grade",
-"গ্রেড পয়েন্ট":"Grade Point",
-"হিসাবের ধরন":"Calculation Type",
-"সব বিষয়ের হিসাব":"All Subjects",
-"প্রতিটি বিষয়ের নম্বর আলাদাভাবে হিসাব করলে এখানে সংরক্ষিত তালিকায় যোগ হবে।":"Calculate each subject separately to add it to this saved list.",
-"এখনো কোনো বিষয় হিসাব করা হয়নি।":"No subject has been calculated yet.",
-"সামগ্রিক GPA হিসাব":"Calculate Overall GPA",
-"সর্বমোট নম্বর":"Total Marks",
-"মোট GP":"Total GP",
-"গড় GPA":"Average GPA",
-"সামগ্রিক গ্রেড":"Overall Grade",
-"সব সংরক্ষিত নম্বর মুছুন":"Clear All Saved Marks",
-"হিসাবের ইতিহাস":"Calculation History",
-"প্রতিটি হিসাব এখানে তারিখসহ সংরক্ষিত থাকবে। এটি শুধু এই ডিভাইসেই থাকবে।":"Each calculation is saved here with its date. Stored on this device only.",
-"এখনো কোনো ইতিহাস নেই।":"No history yet.",
-"ইতিহাস মুছুন":"Clear History",
-"বন্ধ করুন":"Close",
-"প্রস্তুতকারক ও ডেভেলপার:":"Prepared & Developed by:",
-"শিক্ষক:":"Teacher:",
-"বিষয়ভিত্তিক নম্বরের বিস্তারিত":"Subject-wise Mark Details",
-"দুই পত্র বাকি":"Second paper pending",
-"বাংলা ১ম পত্র":"Bangla 1st Paper","বাংলা ২য় পত্র":"Bangla 2nd Paper",
-"ইংরেজি ১ম পত্র":"English 1st Paper","ইংরেজি ২য় পত্র":"English 2nd Paper",
-"গণিত":"Mathematics","বিজ্ঞান":"Science","ধর্ম":"Religion","অর্থনীতি":"Economics","ইতিহাস":"History","ভূগোল":"Geography","চারু ও কারুকলা":"Arts & Crafts","কৃষিশিক্ষা":"Agriculture","বাংলা (দুই পত্র)":"Bangla (Both Papers)","ইংরেজি (দুই পত্র)":"English (Both Papers)",
-"নম্বর লিখুন":"Enter marks","না দিলেও চলবে":"Optional",
-"CQ":"CQ","MCQ":"MCQ","Practical":"Practical",
-"Language":"ভাষা / Language","🌙 Dark Mode":"🌙 ডার্ক মোড","☀️ Light Mode":"☀️ লাইট মোড","🕘 History":"🕘 ইতিহাস","ⓘ About App":"ⓘ অ্যাপ সম্পর্কে"
-};
-const subjectEnglish={b1:"Bangla 1st Paper",b2:"Bangla 2nd Paper",e1:"English 1st Paper",e2:"English 2nd Paper",math:"Mathematics",science:"Science",religion:"Religion",ict:"ICT",econ:"Economics",history:"History",geo:"Geography",art:"Arts & Crafts",agri:"Agriculture"};
-const originalBangla=new WeakMap();
-function translatePage(){
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- let node;
- while((node=walker.nextNode())){
-  if(!originalBangla.has(node))originalBangla.set(node,node.nodeValue);
-  const base=originalBangla.get(node).trim();
-  if(!base)continue;
-  const translated=translations[base];
-  if(translated){const next=appLanguage==="en"?originalBangla.get(node).replace(base,translated):originalBangla.get(node);if(node.nodeValue!==next)node.nodeValue=next;}
- }
- document.documentElement.lang=appLanguage;
- document.querySelectorAll("#subject option").forEach(o=>{const s=subjects.find(x=>x.id===o.value);if(s)o.textContent=appLanguage==="en"?(subjectEnglish[s.id]||s.name):s.name});
- document.querySelectorAll("#inputs label").forEach(l=>{
-  const s=subjects.find(x=>x.id===sel.value);const f=s?.fields.find(x=>l.textContent.startsWith(x[1]));
-  if(f)l.textContent=(appLanguage==="en"?(f[1]==="1st EVA"?"1st EVA":f[1]):f[1])+" / "+f[2]+(f[0]==="eva"?(appLanguage==="en"?" · Optional":" · ঐচ্ছিক"):"");
- });
- document.querySelectorAll("#inputs input").forEach(i=>i.placeholder=appLanguage==="en"?(i.id.endsWith("_eva")?"Optional":"Enter marks"):(i.id.endsWith("_eva")?"না দিলেও চলবে":"নম্বর লিখুন"));
- $("languageLabel").textContent=appLanguage==="en"?"Language":"ভাষা / Language";
- $("langBn").classList.toggle("active",appLanguage==="bn");$("langEn").classList.toggle("active",appLanguage==="en");
- $("menuTheme").textContent=appLanguage==="en"?(document.body.dataset.theme==="dark"?"☀️ Light Mode":"🌙 Dark Mode"):(document.body.dataset.theme==="dark"?"☀️ লাইট মোড":"🌙 ডার্ক মোড");
- $("menuHistory").textContent=appLanguage==="en"?"🕘 History":"🕘 ইতিহাস";
- $("menuAbout").textContent=appLanguage==="en"?"ⓘ About App":"ⓘ অ্যাপ সম্পর্কে";
- $("subject").setAttribute("aria-label",appLanguage==="en"?"Select subject":"বিষয় নির্বাচন করো");
+/* Header shortcut buttons */
+$("toolbarTheme").addEventListener("click",()=>setTheme(document.body.dataset.theme==="dark"?"light":"dark"));
+$("toolbarHistory").addEventListener("click",()=>$("historyPanel").scrollIntoView({behavior:"smooth",block:"start"}));
+$("toolbarAbout").addEventListener("click",()=>$("aboutModal").classList.add("open"));
+$("aboutClose").onclick=()=>$("aboutModal").classList.remove("open");
+$("aboutModal").onclick=e=>{if(e.target===$("aboutModal"))$("aboutModal").classList.remove("open")};
+function updateThemeButton(){
+ $("toolbarTheme").textContent=document.body.dataset.theme==="dark"?"☀️ Light Mode":"🌙 Dark Mode";
 }
-function setLanguage(lang){
- appLanguage=lang==="en"?"en":"bn";
- try{localStorage.setItem(LANG_KEY,appLanguage)}catch(e){}
- translatePage();
- render();
- renderSaved();
- renderHistory();
-}
-const menu=$("appMenu"),menuToggle=$("menuToggle"),menuAnchor=menuToggle.parentElement;
-function closeAppMenu(){menu.hidden=true;menuToggle.setAttribute("aria-expanded","false")}
-function toggleAppMenu(e){e.preventDefault();e.stopPropagation();const willOpen=menu.hidden;menu.hidden=!willOpen;menuToggle.setAttribute("aria-expanded",String(willOpen));}
-menuToggle.addEventListener("click",toggleAppMenu);
-menu.addEventListener("click",e=>e.stopPropagation());
-document.addEventListener("click",e=>{if(!menuAnchor.contains(e.target))closeAppMenu()});
-$("menuTheme").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();setTheme(document.body.dataset.theme==="dark"?"light":"dark");translatePage();closeAppMenu()});
-$("menuHistory").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeAppMenu();$("historyPanel").scrollIntoView({behavior:"smooth",block:"start"})});
-$("menuAbout").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeAppMenu();$("aboutModal").classList.add("open")});
-$("langBn").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();setLanguage("bn")});
-$("langEn").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();setLanguage("en")});
-const languageObserver=new MutationObserver(()=>{if(appLanguage==="en")translatePage()});
-languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
-const oldRenderForLanguage=render;
-render=function(){oldRenderForLanguage();if(appLanguage==="en")translatePage()};
-const oldRenderSavedForLanguage=renderSaved;
-renderSaved=function(){oldRenderSavedForLanguage();if(appLanguage==="en")translatePage()};
-translatePage();
+const savedTheme=(()=>{try{return localStorage.getItem("tzGpaTheme")==="dark"?"dark":"light"}catch(e){return "light"}})();
+setTheme(savedTheme);updateThemeButton();
+$("toolbarTheme").addEventListener("click",updateThemeButton);
 </script></body></html>
