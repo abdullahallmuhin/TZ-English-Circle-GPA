@@ -452,7 +452,7 @@ function renderResultSheet(){
   const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent="এডিট";edit.onclick=()=>rsEdit(r.id);
   const del=document.createElement("button");del.type="button";del.className="secondary";del.textContent="মুছুন";del.onclick=()=>rsDelete(r.id);
   const detailButton=document.createElement("button");detailButton.type="button";detailButton.className="secondary";detailButton.textContent="বিস্তারিত";
-  detailButton.onclick=()=>{const details=tr.nextElementSibling;if(details)details.classList.toggle("hidden")};
+  detailButton.onclick=()=>{const details=tr.nextElementSibling?.querySelector("details");if(details)details.open=!details.open};
   actions.append(detailButton,edit,del);action.append(actions);tr.append(action);tbody.append(tr);
   const detailRow=document.createElement("tr"),detailCell=document.createElement("td");detailCell.colSpan=10;
   const details=document.createElement("details");details.className="rs-subject-details";
