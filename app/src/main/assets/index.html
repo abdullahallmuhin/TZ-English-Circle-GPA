@@ -433,10 +433,16 @@ function syncOverallResult(){
 function rsSort(a,b){return Number(a.classNo)-Number(b.classNo)||Number(a.roll)-Number(b.roll)||String(a.name).localeCompare(String(b.name),"bn")}
 function rsPercent(r){return Number(r.marks)/Number(r.maxMarks)*100}
 function rsRanked(records){const sorted=[...records].sort((a,b)=>rsPercent(b)-rsPercent(a)||Number(b.marks)-Number(a.marks)||Number(a.roll)-Number(b.roll));let last=null,rank=0;return sorted.map((r,i)=>{const score=rsPercent(r);if(last===null||Math.abs(score-last)>1e-9)rank=i+1;last=score;return {...r,rank,percentage:score}})}
+function rsRankedByClass(records){
+ const groups=new Map();
+ records.forEach(r=>{const key=String(r.classNo);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)});
+ const ranked=[];groups.forEach(group=>ranked.push(...rsRanked(group)));
+ return ranked;
+}
 function renderResultSheet(){
  const selected=rs$("rsFilterClass").value,query=rs$("rsSearch").value.trim().toLocaleLowerCase();
  const filtered=resultSheetRecords.filter(r=>(selected==="all"||String(r.classNo)===selected)&&(!query||String(r.name).toLocaleLowerCase().includes(query)||String(r.roll).includes(query))).sort(rsSort);
- const ranked=rsRanked(filtered),rankMap=new Map(ranked.map(r=>[r.id,r.rank]));
+ const ranked=rsRankedByClass(filtered),rankMap=new Map(ranked.map(r=>[r.id,r.rank]));
  rs$("rsCount").textContent="মোট "+filtered.length+" জন · সংরক্ষিত "+resultSheetRecords.length+" জন";
  const list=rs$("rsList");list.innerHTML="";
  if(!filtered.length){list.innerHTML='<p class="note">এই অনুসন্ধান বা শ্রেণিতে কোনো রেজাল্ট পাওয়া যায়নি।</p>';return}
@@ -492,7 +498,7 @@ function rsPrint(){
  const selected=rs$("rsFilterClass").value,query=rs$("rsSearch").value.trim().toLocaleLowerCase();
  const records=resultSheetRecords.filter(r=>(selected==="all"||String(r.classNo)===selected)&&(!query||String(r.name).toLocaleLowerCase().includes(query)||String(r.roll).includes(query))).sort(rsSort);
  if(!records.length){alert("প্রিন্ট করার মতো কোনো রেজাল্ট নেই।");return}
- const ranked=rsRanked(records),rankMap=new Map(ranked.map(r=>[r.id,r.rank]));
+ const ranked=rsRankedByClass(records),rankMap=new Map(ranked.map(r=>[r.id,r.rank]));
  const classLabel=selected==="all"?"সব শ্রেণি":selected+"ম শ্রেণি";
  let content="<h2>TZ English Circle — Result Sheet</h2><p>"+rsEscape(classLabel)+" · শিক্ষার্থী: "+records.length+" জন</p>";
  if(query&&records.length===1){const r=records[0];content+='<div class="print-student"><h3>'+rsEscape(r.name)+'</h3><p>রোল: '+r.roll+' | শ্রেণি: '+r.classNo+'</p><p>প্রাপ্ত নম্বর: '+r.marks+' / '+r.maxMarks+' ('+rsPercent(r).toFixed(2)+'%)</p><p>GPA: '+(r.gpa===""?"—":Number(r.gpa).toFixed(2))+' | গ্রেড/মন্তব্য: '+rsEscape(r.grade||"—")+' | মেধাক্রম: '+rankMap.get(r.id)+'</p><h4>বিষয়ভিত্তিক ফলাফল</h4><table><tbody>'+Object.values(r.subjectResults||{}).map(item=>'<tr><td>'+rsEscape(item.name)+'</td><td>'+item.marks+' / '+item.maxMarks+'</td><td>'+rsEscape(item.grade||"—")+'</td></tr>').join("")+'</tbody></table></div>'}
