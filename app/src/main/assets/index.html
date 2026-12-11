@@ -85,7 +85,14 @@ header.hero p{max-width:580px;margin:8px 0 0;font-size:17px;line-height:1.55;opa
 <div class="offline-status">● Offline Mode Ready · ইন্টারনেট ছাড়াই ব্যবহার করা যাবে</div>
 
 <section class="panel">
-<label for="subject">বিষয় নির্বাচন করো</label><select id="subject"></select>
+ <b>শিক্ষার্থীর তথ্য</b>
+ <p class="note">নাম, রোল ও শ্রেণি দিলে হিসাব করার সঙ্গে সঙ্গে ফলাফল নিজে থেকেই রেজাল্ট শিটে যুক্ত হবে।</p>
+ <div class="grid">
+  <div class="field"><label for="studentName">শিক্ষার্থীর নাম</label><input id="studentName" type="text" maxlength="80" placeholder="নাম লিখুন" autocomplete="off"></div>
+  <div class="field"><label for="studentRoll">রোল নম্বর</label><input id="studentRoll" type="number" min="1" max="99999" step="1" placeholder="রোল লিখুন" inputmode="numeric"></div>
+  <div class="field"><label for="studentClass">শ্রেণি</label><select id="studentClass"><option value="">শ্রেণি নির্বাচন</option><option value="1">1ম শ্রেণি</option><option value="2">2ম শ্রেণি</option><option value="3">3ম শ্রেণি</option><option value="4">4ম শ্রেণি</option><option value="5">5ম শ্রেণি</option><option value="6">6ম শ্রেণি</option><option value="7">7ম শ্রেণি</option><option value="8">8ম শ্রেণি</option><option value="9">9ম শ্রেণি</option><option value="10">10ম শ্রেণি</option></select></div>
+ </div>
+ <label for="subject">বিষয় নির্বাচন করো</label><select id="subject"></select>
 <div id="inputs" class="grid"></div>
 <button id="calc">হিসাব দেখাও</button>
 <div id="output" class="hidden">
@@ -114,20 +121,7 @@ header.hero p{max-width:580px;margin:8px 0 0;font-size:17px;line-height:1.55;opa
 
 <section class="panel" id="resultSheetPanel">
  <b>📋 Result Sheet Management</b>
- <p class="note">শিক্ষার্থীর রেজাল্ট যোগ করো। তালিকা ক্লাস ও রোল অনুযায়ী সাজবে; মেধাক্রম মোট নম্বরের শতকরা হার অনুযায়ী হবে।</p>
- <div class="grid">
-  <div class="field"><label for="rsName">শিক্ষার্থীর নাম</label><input id="rsName" type="text" maxlength="80" placeholder="নাম লিখুন"></div>
-  <div class="field"><label for="rsRoll">রোল নম্বর</label><input id="rsRoll" type="number" min="1" max="99999" step="1" placeholder="রোল"></div>
-  <div class="field"><label for="rsClass">শ্রেণি</label><select id="rsClass"><option value="">শ্রেণি নির্বাচন</option><option value="1">1ম শ্রেণি</option><option value="2">2ম শ্রেণি</option><option value="3">3ম শ্রেণি</option><option value="4">4ম শ্রেণি</option><option value="5">5ম শ্রেণি</option><option value="6">6ম শ্রেণি</option><option value="7">7ম শ্রেণি</option><option value="8">8ম শ্রেণি</option><option value="9">9ম শ্রেণি</option><option value="10">10ম শ্রেণি</option></select></div>
-  <div class="field"><label for="rsMarks">প্রাপ্ত নম্বর</label><input id="rsMarks" type="number" min="0" step="any" placeholder="যেমন ৮৫০"></div>
-  <div class="field"><label for="rsMax">পূর্ণমান</label><input id="rsMax" type="number" min="1" step="any" value="1000"></div>
-  <div class="field"><label for="rsGpa">GPA (ঐচ্ছিক)</label><input id="rsGpa" type="number" min="0" max="5" step="0.01" placeholder="প্রযোজ্য হলে"></div>
- </div>
- <label for="rsGrade">গ্রেড / মূল্যায়ন (ঐচ্ছিক)</label><input id="rsGrade" type="text" maxlength="30" placeholder="যেমন A+ / উত্তীর্ণ">
- <input id="rsEditId" type="hidden">
- <button id="rsSave" type="button">রেজাল্ট যোগ করো</button>
- <button class="secondary" id="rsCancelEdit" type="button" style="display:none">সম্পাদনা বাতিল</button>
- <div class="divider"></div>
+ <p class="note">ক্যালকুলেটরে শিক্ষার্থীর নাম, রোল ও শ্রেণি দিয়ে হিসাব করলেই এখানে রেজাল্ট স্বয়ংক্রিয়ভাবে জমা হবে। একই শিক্ষার্থীর পরবর্তী বিষয়ের হিসাব আগের রেকর্ডেই যুক্ত হবে।</p>
  <label for="rsFilterClass">ক্লাসভিত্তিক রেজাল্ট দেখো</label>
  <select id="rsFilterClass"><option value="all">সব শ্রেণি</option><option value="1">1ম শ্রেণি</option><option value="2">2ম শ্রেণি</option><option value="3">3ম শ্রেণি</option><option value="4">4ম শ্রেণি</option><option value="5">5ম শ্রেণি</option><option value="6">6ম শ্রেণি</option><option value="7">7ম শ্রেণি</option><option value="8">8ম শ্রেণি</option><option value="9">9ম শ্রেণি</option><option value="10">10ম শ্রেণি</option></select>
  <label for="rsSearch">নাম বা রোল দিয়ে খুঁজুন</label><input id="rsSearch" type="search" placeholder="নাম / রোল লিখুন">
@@ -305,11 +299,15 @@ renderSaved=function(){originalRenderSaved();renderSubjectDetails()};
 const originalCalcClick=$("calc").onclick;
 $("calc").onclick=function(){
  const before=sel.value;
+ if(!rsValidateIdentity())return;
  originalCalcClick();
  const current=saved[before];
  const subject=subjects.find(x=>x.id===before);
  const inputsValid=subject.fields.every(([k])=>{const el=$("f_"+k);return el&&el.validity.valid;});
- if(current&&inputsValid)saveHistory(subject,Object.fromEntries(subject.fields.map(([k])=>[k,Number($("f_"+k)?.value||0)])),current);
+ if(current&&inputsValid){
+  saveHistory(subject,Object.fromEntries(subject.fields.map(([k])=>[k,Number($("f_"+k)?.value||0)])),current);
+  syncCalculatedStudent(subject,current);
+ }
 };
 sel.onchange=render;render();renderSaved();renderHistory();
 
@@ -377,7 +375,60 @@ try{const raw=JSON.parse(localStorage.getItem(RS_KEY)||"[]");if(Array.isArray(ra
 const rs$=id=>document.getElementById(id);
 const rsEscape=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function rsSaveStore(){try{localStorage.setItem(RS_KEY,JSON.stringify(resultSheetRecords));return true}catch(e){alert("ডিভাইসের স্টোরেজ পূর্ণ। রেজাল্ট সংরক্ষণ করা যায়নি।");return false}}
-function rsResetForm(){["rsName","rsRoll","rsClass","rsMarks","rsGpa","rsGrade","rsEditId"].forEach(id=>rs$(id).value="");rs$("rsMax").value="1000";rs$("rsSave").textContent="রেজাল্ট যোগ করো";rs$("rsCancelEdit").style.display="none"}
+function rsValidateIdentity(){
+ const name=rs$("studentName").value.trim(),rollRaw=rs$("studentRoll").value.trim(),classNo=rs$("studentClass").value;
+ const any=!!(name||rollRaw||classNo);
+ if(!any)return true;
+ if(!name||!rollRaw||!classNo){alert("রেজাল্ট শিটে স্বয়ংক্রিয়ভাবে যোগ করতে নাম, রোল ও শ্রেণি—তিনটিই পূরণ করো।");return false}
+ const roll=Number(rollRaw);
+ if(!Number.isInteger(roll)||roll<1||roll>99999){alert("সঠিক রোল নম্বর লিখো।");return false}
+ return true;
+}
+function rsCurrentIdentity(){
+ return {name:rs$("studentName").value.trim(),roll:Number(rs$("studentRoll").value),classNo:Number(rs$("studentClass").value)};
+}
+function rsIdentityKey(identity){return String(identity.classNo)+"::"+String(identity.roll)}
+function rsSyncRecord(identity){
+ const key=rsIdentityKey(identity);
+ let record=resultSheetRecords.find(r=>rsIdentityKey(r)===key);
+ if(!record){record={id:"rs_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),...identity,marks:0,maxMarks:0,gpa:"",grade:"",subjectResults:{},updatedAt:new Date().toISOString()};resultSheetRecords.push(record)}
+ record.name=identity.name;
+ return record;
+}
+function rsRecalculateRecord(record){
+ const entries=Object.values(record.subjectResults||{});
+ record.marks=entries.reduce((sum,item)=>sum+Number(item.marks||0),0);
+ record.maxMarks=entries.reduce((sum,item)=>sum+Number(item.maxMarks||0),0);
+ record.updatedAt=new Date().toISOString();
+}
+function rsSubjectMax(subject){
+ if(subject.kind==="ict")return 50;
+ return 100;
+}
+function syncCalculatedStudent(subject,result){
+ const identity=rsCurrentIdentity();
+ if(!identity.name||!identity.roll||!identity.classNo)return;
+ const record=rsSyncRecord(identity);
+ record.subjectResults=record.subjectResults||{};
+ record.subjectResults[subject.id]={name:subject.name,marks:Number(result.total),maxMarks:rsSubjectMax(subject),grade:result.grade||"",gp:result.gp,inputs:Object.fromEntries(subject.fields.map(([key])=>[key,Number($("f_"+key)?.value||0)]))};
+ rsRecalculateRecord(record);
+ if(rsSaveStore())renderResultSheet();
+}
+function syncOverallResult(){
+ const identity=rsCurrentIdentity();
+ if(!identity.name||!identity.roll||!identity.classNo)return;
+ const required=["b1","b2","e1","e2","math","science","religion","ict","econ","history","geo"];
+ if(!required.every(id=>saved[id]))return;
+ const record=rsSyncRecord(identity);
+ record.subjectResults=record.subjectResults||{};
+ subjects.filter(s=>saved[s.id]).forEach(s=>{const r=saved[s.id];record.subjectResults[s.id]={name:s.name,marks:Number(r.total),maxMarks:rsSubjectMax(s),grade:r.grade||"",gp:r.gp,inputs:Object.fromEntries(s.fields.map(([key])=>[key,Number(saved[s.id][key]||0)]))}});
+ rsRecalculateRecord(record);
+ record.marks=Number($("omarks").textContent)||record.marks;
+ record.maxMarks=Object.values(record.subjectResults).reduce((sum,item)=>sum+Number(item.maxMarks||0),0);
+ record.gpa=Number($("ogp").textContent)||0;
+ record.grade=$("ograde").textContent||"";
+ rsSaveStore();renderResultSheet();
+}
 function rsSort(a,b){return Number(a.classNo)-Number(b.classNo)||Number(a.roll)-Number(b.roll)||String(a.name).localeCompare(String(b.name),"bn")}
 function rsPercent(r){return Number(r.marks)/Number(r.maxMarks)*100}
 function rsRanked(records){const sorted=[...records].sort((a,b)=>rsPercent(b)-rsPercent(a)||Number(b.marks)-Number(a.marks)||Number(a.roll)-Number(b.roll));let last=null,rank=0;return sorted.map((r,i)=>{const score=rsPercent(r);if(last===null||Math.abs(score-last)>1e-9)rank=i+1;last=score;return {...r,rank,percentage:score}})}
@@ -390,11 +441,11 @@ function renderResultSheet(){
  if(!filtered.length){list.innerHTML='<p class="note">এই অনুসন্ধান বা শ্রেণিতে কোনো রেজাল্ট পাওয়া যায়নি।</p>';return}
  const wrap=document.createElement("div");wrap.className="rs-table-wrap";
  const table=document.createElement("table");table.className="rs-table";
- table.innerHTML="<thead><tr><th>রোল</th><th>নাম</th><th>শ্রেণি</th><th>নম্বর</th><th>%</th><th>GPA</th><th>গ্রেড</th><th>মেধাক্রম</th><th>কাজ</th></tr></thead><tbody></tbody>";
+ table.innerHTML="<thead><tr><th>রোল</th><th>নাম</th><th>শ্রেণি</th><th>নম্বর</th><th>%</th><th>বিষয়</th><th>GPA</th><th>গ্রেড</th><th>মেধাক্রম</th><th>কাজ</th></tr></thead><tbody></tbody>";
  const tbody=table.querySelector("tbody");
  filtered.forEach(r=>{
   const tr=document.createElement("tr");
-  const cells=[r.roll,r.name,r.classNo,Number(r.marks)+" / "+Number(r.maxMarks),rsPercent(r).toFixed(2)+"%",r.gpa===""?"—":Number(r.gpa).toFixed(2),r.grade||"—",rankMap.get(r.id)];
+  const cells=[r.roll,r.name,r.classNo,Number(r.marks)+" / "+Number(r.maxMarks),rsPercent(r).toFixed(2)+"%",Object.keys(r.subjectResults||{}).length,r.gpa===""?"—":Number(r.gpa).toFixed(2),r.grade||"—",rankMap.get(r.id)];
   cells.forEach(value=>{const td=document.createElement("td");td.textContent=String(value);tr.append(td)});
   const action=document.createElement("td"),actions=document.createElement("div");actions.className="rs-actions";
   const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent="এডিট";edit.onclick=()=>rsEdit(r.id);
@@ -413,7 +464,18 @@ function rsSaveRecord(){
  if(editId){const index=resultSheetRecords.findIndex(r=>r.id===editId);if(index<0){alert("সম্পাদনার রেকর্ডটি পাওয়া যায়নি।");return}resultSheetRecords[index]=record}else resultSheetRecords.push(record);
  if(!rsSaveStore())return;rsResetForm();renderResultSheet();
 }
-function rsEdit(id){const r=resultSheetRecords.find(x=>x.id===id);if(!r)return;rs$("rsName").value=r.name;rs$("rsRoll").value=r.roll;rs$("rsClass").value=r.classNo;rs$("rsMarks").value=r.marks;rs$("rsMax").value=r.maxMarks;rs$("rsGpa").value=r.gpa;rs$("rsGrade").value=r.grade;rs$("rsEditId").value=r.id;rs$("rsSave").textContent="পরিবর্তন সংরক্ষণ";rs$("rsCancelEdit").style.display="block";rs$("resultSheetPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function rsEdit(id){
+ const r=resultSheetRecords.find(x=>x.id===id);if(!r)return;
+ const name=prompt("শিক্ষার্থীর নাম:",r.name);if(name===null)return;
+ const rollRaw=prompt("রোল নম্বর:",String(r.roll));if(rollRaw===null)return;
+ const classRaw=prompt("শ্রেণি (১-১০):",String(r.classNo));if(classRaw===null)return;
+ const roll=Number(rollRaw),classNo=Number(classRaw);
+ if(!name.trim()||!Number.isInteger(roll)||roll<1||!Number.isInteger(classNo)||classNo<1||classNo>10){alert("তথ্য সঠিক নয়।");return}
+ const duplicate=resultSheetRecords.find(x=>x.id!==id&&Number(x.classNo)===classNo&&Number(x.roll)===roll);
+ if(duplicate){alert("এই শ্রেণিতে এই রোল আগে থেকেই আছে।");return}
+ Object.assign(r,{name:name.trim(),roll,classNo});
+ rsSaveStore();renderResultSheet();
+}
 function rsDelete(id){const r=resultSheetRecords.find(x=>x.id===id);if(!r||!confirm(r.name+"-এর রেজাল্ট মুছে ফেলবে?"))return;resultSheetRecords=resultSheetRecords.filter(x=>x.id!==id);rsSaveStore();renderResultSheet()}
 function rsPrint(){
  const selected=rs$("rsFilterClass").value,query=rs$("rsSearch").value.trim().toLocaleLowerCase();
@@ -428,7 +490,12 @@ function rsPrint(){
 }
 function rsExport(){const blob=new Blob([JSON.stringify({app:"TZ English Circle GPA Calculator",version:1,records:resultSheetRecords},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="TZ-English-Circle-Result-Sheet-Backup.json";a.click();URL.revokeObjectURL(url)}
 function rsImportFile(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result),incoming=Array.isArray(data)?data:data.records;if(!Array.isArray(incoming))throw new Error("invalid");const clean=incoming.filter(r=>r&&String(r.name||"").trim()&&Number.isInteger(Number(r.roll))&&Number(r.roll)>0&&Number(r.classNo)>=1&&Number(r.classNo)<=10&&Number(r.maxMarks)>0&&Number(r.marks)>=0&&Number(r.marks)<=Number(r.maxMarks)).map(r=>({...r,id:String(r.id||("rs_"+Date.now()+"_"+Math.random().toString(36).slice(2,8)))}));if(!confirm("ব্যাকআপ থেকে "+clean.length+"টি রেজাল্ট যোগ হবে। একই ক্লাসের একই রোল থাকলে আগের রেকর্ডটি বদলে যাবে। চালিয়ে যাবে?"))return;clean.forEach(r=>{const i=resultSheetRecords.findIndex(x=>Number(x.classNo)===Number(r.classNo)&&Number(x.roll)===Number(r.roll));if(i>=0)resultSheetRecords[i]=r;else resultSheetRecords.push(r)});rsSaveStore();renderResultSheet();alert("ব্যাকআপ পুনরুদ্ধার সম্পন্ন হয়েছে।")}catch(e){alert("ব্যাকআপ ফাইলটি সঠিক নয়।")}};reader.readAsText(file)}
-rs$("rsSave").addEventListener("click",rsSaveRecord);rs$("rsCancelEdit").addEventListener("click",rsResetForm);rs$("rsFilterClass").addEventListener("change",renderResultSheet);rs$("rsSearch").addEventListener("input",renderResultSheet);rs$("rsPrint").addEventListener("click",rsPrint);rs$("rsExport").addEventListener("click",rsExport);rs$("rsImport").addEventListener("change",e=>{rsImportFile(e.target.files[0]);e.target.value=""});
+rs$("rsFilterClass").addEventListener("change",renderResultSheet);
+rs$("studentName").value="";rs$("studentRoll").value="";rs$("studentClass").value="";
+["studentName","studentRoll","studentClass"].forEach(id=>rs$(id).addEventListener("change",()=>{try{localStorage.setItem("tzGpaCurrentStudent",JSON.stringify(rsCurrentIdentity()))}catch(e){}}));
+try{const identity=JSON.parse(localStorage.getItem("tzGpaCurrentStudent")||"null");if(identity){rs$("studentName").value=identity.name||"";rs$("studentRoll").value=identity.roll||"";rs$("studentClass").value=identity.classNo||""}}catch(e){}
+const originalOverallHandler=$("overall").onclick;
+$("overall").onclick=function(){originalOverallHandler();syncOverallResult()};rs$("rsSearch").addEventListener("input",renderResultSheet);rs$("rsPrint").addEventListener("click",rsPrint);rs$("rsExport").addEventListener("click",rsExport);rs$("rsImport").addEventListener("change",e=>{rsImportFile(e.target.files[0]);e.target.value=""});
 renderResultSheet();
 
 </script></body></html>
