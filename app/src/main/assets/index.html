@@ -47,6 +47,26 @@ header.hero p{max-width:580px;margin:8px 0 0;font-size:17px;line-height:1.55;opa
 .toolbar button{min-height:48px;margin:0;padding:10px 5px;border-radius:24px;background:#e7f3ef;color:#176653;font-size:13px;font-weight:600;box-shadow:0 3px 12px #0d463010}
 .toolbar button:active{transform:scale(.98)}
 @media(max-width:380px){header.hero{padding:24px 16px 58px}header.hero .hero-logo{width:150px;height:150px;margin-bottom:20px}header.hero h1{font-size:22px}.toolbar{gap:6px;padding:0 12px}.toolbar button{font-size:11px;min-height:46px}}
+
+.divider{height:1px;background:var(--line);margin:16px 0}
+.rs-table-wrap{overflow-x:auto;margin-top:10px}
+.rs-table{width:100%;border-collapse:collapse;font-size:12px;min-width:540px}
+.rs-table th,.rs-table td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.rs-table th{background:var(--soft);color:var(--ink)}
+.rs-actions{display:flex;gap:5px}.rs-actions button{width:auto;margin:0;padding:7px 9px;font-size:11px}
+.rs-individual{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+.rs-individual b{display:block;margin-bottom:5px}
+#rsImport{font-size:13px}
+@media print{
+ body.rs-printing *{visibility:hidden!important}
+ body.rs-printing #resultSheetPrint,body.rs-printing #resultSheetPrint *{visibility:visible!important}
+ body.rs-printing #resultSheetPrint{position:absolute;left:0;top:0;width:100%;padding:16px;color:#111;background:#fff}
+ body.rs-printing #resultSheetPrint table{width:100%;border-collapse:collapse;font-size:10pt}
+ body.rs-printing #resultSheetPrint th,body.rs-printing #resultSheetPrint td{border:1px solid #555;padding:5px;text-align:left}
+ body.rs-printing #resultSheetPrint h2,body.rs-printing #resultSheetPrint p{text-align:center}
+ body.rs-printing #resultSheetPrint .print-student{page-break-inside:avoid;border:1px solid #777;padding:12px;margin:12px 0}
+}
+
 </style></head>
 <body>
 <header class="hero">
@@ -91,6 +111,35 @@ header.hero p{max-width:580px;margin:8px 0 0;font-size:17px;line-height:1.55;opa
 </section>
 <p class="note">গণনার নিয়ম “Final Print — 9_B Humanities — Half Yearly 2025” Excel ফাইলের সূত্র অনুযায়ী। 1ST EVA ঐচ্ছিক; ফাঁকা রাখলে Excel-এর মতো ০ ধরা হবে। বাংলা ও ইংরেজির দুই পত্রের নম্বর একত্রে গ্রেড হবে। চারু ও কারুকলা / কৃষিশিক্ষা ঐচ্ছিক বিষয়।</p>
 
+
+<section class="panel" id="resultSheetPanel">
+ <b>📋 Result Sheet Management</b>
+ <p class="note">শিক্ষার্থীর রেজাল্ট যোগ করো। তালিকা ক্লাস ও রোল অনুযায়ী সাজবে; মেধাক্রম মোট নম্বরের শতকরা হার অনুযায়ী হবে।</p>
+ <div class="grid">
+  <div class="field"><label for="rsName">শিক্ষার্থীর নাম</label><input id="rsName" type="text" maxlength="80" placeholder="নাম লিখুন"></div>
+  <div class="field"><label for="rsRoll">রোল নম্বর</label><input id="rsRoll" type="number" min="1" max="99999" step="1" placeholder="রোল"></div>
+  <div class="field"><label for="rsClass">শ্রেণি</label><select id="rsClass"><option value="">শ্রেণি নির্বাচন</option><option value="1">1ম শ্রেণি</option><option value="2">2ম শ্রেণি</option><option value="3">3ম শ্রেণি</option><option value="4">4ম শ্রেণি</option><option value="5">5ম শ্রেণি</option><option value="6">6ম শ্রেণি</option><option value="7">7ম শ্রেণি</option><option value="8">8ম শ্রেণি</option><option value="9">9ম শ্রেণি</option><option value="10">10ম শ্রেণি</option></select></div>
+  <div class="field"><label for="rsMarks">প্রাপ্ত নম্বর</label><input id="rsMarks" type="number" min="0" step="any" placeholder="যেমন ৮৫০"></div>
+  <div class="field"><label for="rsMax">পূর্ণমান</label><input id="rsMax" type="number" min="1" step="any" value="1000"></div>
+  <div class="field"><label for="rsGpa">GPA (ঐচ্ছিক)</label><input id="rsGpa" type="number" min="0" max="5" step="0.01" placeholder="প্রযোজ্য হলে"></div>
+ </div>
+ <label for="rsGrade">গ্রেড / মূল্যায়ন (ঐচ্ছিক)</label><input id="rsGrade" type="text" maxlength="30" placeholder="যেমন A+ / উত্তীর্ণ">
+ <input id="rsEditId" type="hidden">
+ <button id="rsSave" type="button">রেজাল্ট যোগ করো</button>
+ <button class="secondary" id="rsCancelEdit" type="button" style="display:none">সম্পাদনা বাতিল</button>
+ <div class="divider"></div>
+ <label for="rsFilterClass">ক্লাসভিত্তিক রেজাল্ট দেখো</label>
+ <select id="rsFilterClass"><option value="all">সব শ্রেণি</option><option value="1">1ম শ্রেণি</option><option value="2">2ম শ্রেণি</option><option value="3">3ম শ্রেণি</option><option value="4">4ম শ্রেণি</option><option value="5">5ম শ্রেণি</option><option value="6">6ম শ্রেণি</option><option value="7">7ম শ্রেণি</option><option value="8">8ম শ্রেণি</option><option value="9">9ম শ্রেণি</option><option value="10">10ম শ্রেণি</option></select>
+ <label for="rsSearch">নাম বা রোল দিয়ে খুঁজুন</label><input id="rsSearch" type="search" placeholder="নাম / রোল লিখুন">
+ <div class="grid">
+  <button class="secondary" id="rsPrint" type="button">🖨️ PDF / প্রিন্ট</button>
+  <button class="secondary" id="rsExport" type="button">⬇️ ব্যাকআপ</button>
+ </div>
+ <label for="rsImport">ব্যাকআপ পুনরুদ্ধার</label><input id="rsImport" type="file" accept="application/json,.json">
+ <p class="note" id="rsCount">এখনো কোনো শিক্ষার্থীর রেজাল্ট যোগ করা হয়নি।</p>
+ <div id="rsList"></div>
+ <div id="resultSheetPrint"></div>
+</section>
 <section class="panel" id="historyPanel">
 <b>হিসাবের ইতিহাস</b>
 <p class="note">প্রতিটি হিসাব এখানে তারিখসহ সংরক্ষিত থাকবে। এটি শুধু এই ডিভাইসেই থাকবে।</p>
@@ -320,4 +369,66 @@ function updateThemeButton(){
 const savedTheme=(()=>{try{return localStorage.getItem("tzGpaTheme")==="dark"?"dark":"light"}catch(e){return "light"}})();
 setTheme(savedTheme);updateThemeButton();
 $("toolbarTheme").addEventListener("click",updateThemeButton);
+
+/* Result Sheet Management: independent class register, offline storage and print */
+const RS_KEY="tzEnglishCircleResultSheet_v1";
+let resultSheetRecords=[];
+try{const raw=JSON.parse(localStorage.getItem(RS_KEY)||"[]");if(Array.isArray(raw))resultSheetRecords=raw}catch(e){resultSheetRecords=[]}
+const rs$=id=>document.getElementById(id);
+const rsEscape=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function rsSaveStore(){try{localStorage.setItem(RS_KEY,JSON.stringify(resultSheetRecords));return true}catch(e){alert("ডিভাইসের স্টোরেজ পূর্ণ। রেজাল্ট সংরক্ষণ করা যায়নি।");return false}}
+function rsResetForm(){["rsName","rsRoll","rsClass","rsMarks","rsGpa","rsGrade","rsEditId"].forEach(id=>rs$(id).value="");rs$("rsMax").value="1000";rs$("rsSave").textContent="রেজাল্ট যোগ করো";rs$("rsCancelEdit").style.display="none"}
+function rsSort(a,b){return Number(a.classNo)-Number(b.classNo)||Number(a.roll)-Number(b.roll)||String(a.name).localeCompare(String(b.name),"bn")}
+function rsPercent(r){return Number(r.marks)/Number(r.maxMarks)*100}
+function rsRanked(records){const sorted=[...records].sort((a,b)=>rsPercent(b)-rsPercent(a)||Number(b.marks)-Number(a.marks)||Number(a.roll)-Number(b.roll));let last=null,rank=0;return sorted.map((r,i)=>{const score=rsPercent(r);if(last===null||Math.abs(score-last)>1e-9)rank=i+1;last=score;return {...r,rank,percentage:score}})}
+function renderResultSheet(){
+ const selected=rs$("rsFilterClass").value,query=rs$("rsSearch").value.trim().toLocaleLowerCase();
+ const filtered=resultSheetRecords.filter(r=>(selected==="all"||String(r.classNo)===selected)&&(!query||String(r.name).toLocaleLowerCase().includes(query)||String(r.roll).includes(query))).sort(rsSort);
+ const ranked=rsRanked(filtered),rankMap=new Map(ranked.map(r=>[r.id,r.rank]));
+ rs$("rsCount").textContent="মোট "+filtered.length+" জন · সংরক্ষিত "+resultSheetRecords.length+" জন";
+ const list=rs$("rsList");list.innerHTML="";
+ if(!filtered.length){list.innerHTML='<p class="note">এই অনুসন্ধান বা শ্রেণিতে কোনো রেজাল্ট পাওয়া যায়নি।</p>';return}
+ const wrap=document.createElement("div");wrap.className="rs-table-wrap";
+ const table=document.createElement("table");table.className="rs-table";
+ table.innerHTML="<thead><tr><th>রোল</th><th>নাম</th><th>শ্রেণি</th><th>নম্বর</th><th>%</th><th>GPA</th><th>গ্রেড</th><th>মেধাক্রম</th><th>কাজ</th></tr></thead><tbody></tbody>";
+ const tbody=table.querySelector("tbody");
+ filtered.forEach(r=>{
+  const tr=document.createElement("tr");
+  const cells=[r.roll,r.name,r.classNo,Number(r.marks)+" / "+Number(r.maxMarks),rsPercent(r).toFixed(2)+"%",r.gpa===""?"—":Number(r.gpa).toFixed(2),r.grade||"—",rankMap.get(r.id)];
+  cells.forEach(value=>{const td=document.createElement("td");td.textContent=String(value);tr.append(td)});
+  const action=document.createElement("td"),actions=document.createElement("div");actions.className="rs-actions";
+  const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent="এডিট";edit.onclick=()=>rsEdit(r.id);
+  const del=document.createElement("button");del.type="button";del.className="secondary";del.textContent="মুছুন";del.onclick=()=>rsDelete(r.id);
+  actions.append(edit,del);action.append(actions);tr.append(action);tbody.append(tr);
+ });
+ wrap.append(table);list.append(wrap);
+}
+function rsSaveRecord(){
+ const name=rs$("rsName").value.trim(),roll=Number(rs$("rsRoll").value),classNo=Number(rs$("rsClass").value),marks=Number(rs$("rsMarks").value),maxMarks=Number(rs$("rsMax").value),gpaRaw=rs$("rsGpa").value.trim(),gpa=gpaRaw===""?"":Number(gpaRaw),grade=rs$("rsGrade").value.trim(),editId=rs$("rsEditId").value;
+ if(!name||!Number.isInteger(roll)||roll<1||!Number.isInteger(classNo)||classNo<1||classNo>10||rs$("rsMarks").value===""||!Number.isFinite(marks)||!Number.isFinite(maxMarks)||maxMarks<=0||marks<0||marks>maxMarks){alert("নাম, সঠিক রোল, শ্রেণি এবং পূর্ণমানের মধ্যে প্রাপ্ত নম্বর দিন।");return}
+ if(gpa!==""&&(!Number.isFinite(gpa)||gpa<0||gpa>5)){alert("GPA ০ থেকে ৫-এর মধ্যে হতে হবে।");return}
+ const duplicate=resultSheetRecords.find(r=>r.id!==editId&&Number(r.classNo)===classNo&&Number(r.roll)===roll);
+ if(duplicate){alert("এই শ্রেণিতে এই রোল নম্বরটি আগে থেকেই রয়েছে।");return}
+ const record={id:editId||("rs_"+Date.now()+"_"+Math.random().toString(36).slice(2,8)),name,roll,classNo,marks,maxMarks,gpa,grade,updatedAt:new Date().toISOString()};
+ if(editId){const index=resultSheetRecords.findIndex(r=>r.id===editId);if(index<0){alert("সম্পাদনার রেকর্ডটি পাওয়া যায়নি।");return}resultSheetRecords[index]=record}else resultSheetRecords.push(record);
+ if(!rsSaveStore())return;rsResetForm();renderResultSheet();
+}
+function rsEdit(id){const r=resultSheetRecords.find(x=>x.id===id);if(!r)return;rs$("rsName").value=r.name;rs$("rsRoll").value=r.roll;rs$("rsClass").value=r.classNo;rs$("rsMarks").value=r.marks;rs$("rsMax").value=r.maxMarks;rs$("rsGpa").value=r.gpa;rs$("rsGrade").value=r.grade;rs$("rsEditId").value=r.id;rs$("rsSave").textContent="পরিবর্তন সংরক্ষণ";rs$("rsCancelEdit").style.display="block";rs$("resultSheetPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function rsDelete(id){const r=resultSheetRecords.find(x=>x.id===id);if(!r||!confirm(r.name+"-এর রেজাল্ট মুছে ফেলবে?"))return;resultSheetRecords=resultSheetRecords.filter(x=>x.id!==id);rsSaveStore();renderResultSheet()}
+function rsPrint(){
+ const selected=rs$("rsFilterClass").value,query=rs$("rsSearch").value.trim().toLocaleLowerCase();
+ const records=resultSheetRecords.filter(r=>(selected==="all"||String(r.classNo)===selected)&&(!query||String(r.name).toLocaleLowerCase().includes(query)||String(r.roll).includes(query))).sort(rsSort);
+ if(!records.length){alert("প্রিন্ট করার মতো কোনো রেজাল্ট নেই।");return}
+ const ranked=rsRanked(records),rankMap=new Map(ranked.map(r=>[r.id,r.rank]));
+ const classLabel=selected==="all"?"সব শ্রেণি":selected+"ম শ্রেণি";
+ let content="<h2>TZ English Circle — Result Sheet</h2><p>"+rsEscape(classLabel)+" · শিক্ষার্থী: "+records.length+" জন</p>";
+ if(query&&records.length===1){const r=records[0];content+='<div class="print-student"><h3>'+rsEscape(r.name)+'</h3><p>রোল: '+r.roll+' | শ্রেণি: '+r.classNo+'</p><p>প্রাপ্ত নম্বর: '+r.marks+' / '+r.maxMarks+' ('+rsPercent(r).toFixed(2)+'%)</p><p>GPA: '+(r.gpa===""?"—":Number(r.gpa).toFixed(2))+' | গ্রেড/মন্তব্য: '+rsEscape(r.grade||"—")+' | মেধাক্রম: '+rankMap.get(r.id)+'</p></div>'}
+ else{content+="<table><thead><tr><th>রোল</th><th>নাম</th><th>শ্রেণি</th><th>প্রাপ্ত নম্বর</th><th>শতকরা</th><th>GPA</th><th>গ্রেড/মন্তব্য</th><th>মেধাক্রম</th></tr></thead><tbody>";records.forEach(r=>{content+="<tr><td>"+r.roll+"</td><td>"+rsEscape(r.name)+"</td><td>"+r.classNo+"</td><td>"+r.marks+" / "+r.maxMarks+"</td><td>"+rsPercent(r).toFixed(2)+"%</td><td>"+(r.gpa===""?"—":Number(r.gpa).toFixed(2))+"</td><td>"+rsEscape(r.grade||"—")+"</td><td>"+rankMap.get(r.id)+"</td></tr>"});content+="</tbody></table>"}
+ content+='<p>প্রস্তুতকারক ও ডেভেলপার: Abdullah All Muhin</p>';rs$("resultSheetPrint").innerHTML=content;document.body.classList.add("rs-printing");window.print();setTimeout(()=>document.body.classList.remove("rs-printing"),1000)
+}
+function rsExport(){const blob=new Blob([JSON.stringify({app:"TZ English Circle GPA Calculator",version:1,records:resultSheetRecords},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="TZ-English-Circle-Result-Sheet-Backup.json";a.click();URL.revokeObjectURL(url)}
+function rsImportFile(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result),incoming=Array.isArray(data)?data:data.records;if(!Array.isArray(incoming))throw new Error("invalid");const clean=incoming.filter(r=>r&&String(r.name||"").trim()&&Number.isInteger(Number(r.roll))&&Number(r.roll)>0&&Number(r.classNo)>=1&&Number(r.classNo)<=10&&Number(r.maxMarks)>0&&Number(r.marks)>=0&&Number(r.marks)<=Number(r.maxMarks)).map(r=>({...r,id:String(r.id||("rs_"+Date.now()+"_"+Math.random().toString(36).slice(2,8)))}));if(!confirm("ব্যাকআপ থেকে "+clean.length+"টি রেজাল্ট যোগ হবে। একই ক্লাসের একই রোল থাকলে আগের রেকর্ডটি বদলে যাবে। চালিয়ে যাবে?"))return;clean.forEach(r=>{const i=resultSheetRecords.findIndex(x=>Number(x.classNo)===Number(r.classNo)&&Number(x.roll)===Number(r.roll));if(i>=0)resultSheetRecords[i]=r;else resultSheetRecords.push(r)});rsSaveStore();renderResultSheet();alert("ব্যাকআপ পুনরুদ্ধার সম্পন্ন হয়েছে।")}catch(e){alert("ব্যাকআপ ফাইলটি সঠিক নয়।")}};reader.readAsText(file)}
+rs$("rsSave").addEventListener("click",rsSaveRecord);rs$("rsCancelEdit").addEventListener("click",rsResetForm);rs$("rsFilterClass").addEventListener("change",renderResultSheet);rs$("rsSearch").addEventListener("input",renderResultSheet);rs$("rsPrint").addEventListener("click",rsPrint);rs$("rsExport").addEventListener("click",rsExport);rs$("rsImport").addEventListener("change",e=>{rsImportFile(e.target.files[0]);e.target.value=""});
+renderResultSheet();
+
 </script></body></html>
