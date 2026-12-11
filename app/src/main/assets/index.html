@@ -383,6 +383,15 @@ function rsValidateIdentity(){
  if(!name||!rollRaw||!classNo){alert("রেজাল্ট শিটে স্বয়ংক্রিয়ভাবে যোগ করতে নাম, রোল ও শ্রেণি—তিনটিই পূরণ করো।");return false}
  const roll=Number(rollRaw);
  if(!Number.isInteger(roll)||roll<1||roll>99999){alert("সঠিক রোল নম্বর লিখো।");return false}
+ const key=String(Number(classNo))+"::"+String(roll);
+ let active="";try{active=localStorage.getItem("tzGpaActiveStudent")||""}catch(e){}
+ if(active!==key){
+  const hadOld=Object.keys(saved||{}).length>0;
+  saved={};try{localStorage.removeItem("myResultMarks_excel2025_v4");localStorage.setItem("tzGpaActiveStudent",key)}catch(e){}
+  if($("saved"))renderSaved();
+  if($("overallout"))$("overallout").classList.add("hidden");
+  if(hadOld)alert("নতুন শিক্ষার্থীর হিসাব শুরু হয়েছে। আগের শিক্ষার্থীর বিষয়ভিত্তিক হিসাব রেজাল্ট শিটে সংরক্ষিত আছে; নতুন শিক্ষার্থীর সঙ্গে মিশবে না।");
+ }
  return true;
 }
 function rsCurrentIdentity(){
@@ -512,7 +521,7 @@ rs$("studentName").value="";rs$("studentRoll").value="";rs$("studentClass").valu
 ["studentName","studentRoll","studentClass"].forEach(id=>rs$(id).addEventListener("change",()=>{try{localStorage.setItem("tzGpaCurrentStudent",JSON.stringify(rsCurrentIdentity()))}catch(e){}}));
 try{const identity=JSON.parse(localStorage.getItem("tzGpaCurrentStudent")||"null");if(identity){rs$("studentName").value=identity.name||"";rs$("studentRoll").value=identity.roll||"";rs$("studentClass").value=identity.classNo||""}}catch(e){}
 const originalOverallHandler=$("overall").onclick;
-$("overall").onclick=function(){originalOverallHandler();syncOverallResult()};rs$("rsSearch").addEventListener("input",renderResultSheet);rs$("rsPrint").addEventListener("click",rsPrint);rs$("rsExport").addEventListener("click",rsExport);rs$("rsImport").addEventListener("change",e=>{rsImportFile(e.target.files[0]);e.target.value=""});
+$("overall").onclick=function(){if(!rsValidateIdentity())return;originalOverallHandler();syncOverallResult()};rs$("rsSearch").addEventListener("input",renderResultSheet);rs$("rsPrint").addEventListener("click",rsPrint);rs$("rsExport").addEventListener("click",rsExport);rs$("rsImport").addEventListener("change",e=>{rsImportFile(e.target.files[0]);e.target.value=""});
 renderResultSheet();
 
 </script></body></html>
